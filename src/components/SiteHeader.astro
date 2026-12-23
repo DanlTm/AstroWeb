@@ -159,6 +159,9 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     display: grid;
     gap: 4px;
     padding: 20px;
+    /* On a phone held sideways the links scroll */
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
   }
   .menu__links > a:not(.btn) {
     padding: 12px 8px;
