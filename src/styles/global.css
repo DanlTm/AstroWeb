@@ -78,7 +78,8 @@ img {
   padding: 104px 0;
 }
 
-.section--subtle {
+/* The background changes from one section to the next, also when a new one is added */
+.section:nth-of-type(odd) {
   background: var(--color-bg-subtle);
 }
 

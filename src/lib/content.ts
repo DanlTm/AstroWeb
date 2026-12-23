@@ -76,10 +76,20 @@ export const landingContent: LandingContent = {
       metaTitle: "FleetPulse – Live GPS fleet tracking",
       metaDescription: "See every truck on one live map, get alerts and share the location with your customers. Plans from $4 per vehicle per month.",
     },
+    aboutHeader: {
+      eyebrow: "About",
+      title: "What is FleetPulse?",
+      subtitle: "A platform that receives the location of your vehicles, shows it on a map and tells you when something needs your attention.",
+    },
     problemsHeader: {
       eyebrow: "The problem today",
       title: "Tracking trucks by phone is slow and blind",
       subtitle: "Three problems of tracking trucks by phone, and what changes with FleetPulse.",
+    },
+    valueHeader: {
+      eyebrow: "Why FleetPulse",
+      title: "Start small and keep one system",
+      subtitle: "Four decisions that make it easy to start and easy to grow.",
     },
     featuresHeader: {
       eyebrow: "Features",
@@ -107,6 +117,23 @@ export const landingContent: LandingContent = {
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
     finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
   },
+  about: [
+    {
+      icon: "truck",
+      title: "Made for transport",
+      description: "For freight companies with many trucks, and for people who want to protect their own vehicle.",
+    },
+    {
+      icon: "activity",
+      title: "From the road to the map",
+      description: "A GPS device or a phone sends the position. FleetPulse saves it and checks if it needs an alert.",
+    },
+    {
+      icon: "monitor",
+      title: "On the screen you have",
+      description: "Use the browser in the office, the Windows app on your desk and the Android app on the road.",
+    },
+  ],
   problems: [
     {
       icon: "phone",
@@ -128,6 +155,28 @@ export const landingContent: LandingContent = {
       problemText: "Customers call to ask where their shipment is.",
       solution: "Link or QR",
       solutionText: "Send a link or a QR so the customer follows the vehicle without an account.",
+    },
+  ],
+  values: [
+    {
+      icon: "smartphone",
+      title: "Start with the phones you have",
+      description: "You do not need to buy a device first. Add a GPS later, and mix both in the same fleet.",
+    },
+    {
+      icon: "check",
+      title: "A price you can see",
+      description: "The price of each plan is on this page. Calculate your total before you talk to us.",
+    },
+    {
+      icon: "lock",
+      title: "Each person sees only their part",
+      description: "Admins, vehicle owners and drivers use the same system, each one with their own access.",
+    },
+    {
+      icon: "message",
+      title: "Ask in your own words",
+      description: "In the Business plan, write a question about your fleet and the assistant looks for the answer.",
     },
   ],
   features: [

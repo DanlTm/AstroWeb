@@ -39,7 +39,9 @@ export type Hero = {
 
 export type LandingPage = {
   seo?: { metaTitle?: string | null; metaDescription?: string | null } | null;
+  aboutHeader?: SectionHeader | null;
   problemsHeader?: SectionHeader | null;
+  valueHeader?: SectionHeader | null;
   featuresHeader?: SectionHeader | null;
   audiencesHeader?: SectionHeader | null;
   platformsHeader?: SectionHeader | null;
@@ -101,7 +103,9 @@ export type LandingContent = {
   site: SiteSetting | null;
   hero: Hero | null;
   page: LandingPage | null;
+  about: Feature[];
   problems: ProblemSolution[];
+  values: Feature[];
   features: Feature[];
   audiences: Audience[];
   platforms: Platform[];
