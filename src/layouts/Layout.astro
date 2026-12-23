@@ -56,6 +56,15 @@ const image = new URL("/og.jpg", Astro.site);
     <SiteFooter site={site} />
     <script>
       import "../lib/glass";
+
+      // Tell the card where the pointer is, so the light of its edge follows it (global.css)
+      addEventListener("pointermove", (e) => {
+        const card = (e.target as Element).closest<HTMLElement>(".card");
+        if (!card) return;
+        const { left, top } = card.getBoundingClientRect();
+        card.style.setProperty("--x", `${e.clientX - left}px`);
+        card.style.setProperty("--y", `${e.clientY - top}px`);
+      });
     </script>
   </body>
 </html>
