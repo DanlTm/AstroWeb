@@ -21,7 +21,6 @@ const full: Field[] = [
 // There is no contact API yet: the form opens the visitor's mail app addressed to contactEmail.
 const email = site?.contactEmail?.trim();
 const mailtoHref = email ? safeUrl(`mailto:${email}`) : undefined;
-const action = email ? safeUrl(`mailto:${email}?subject=FleetPulse%20contact`) : undefined;
 ---
 
 {
@@ -52,8 +51,8 @@ const action = email ? safeUrl(`mailto:${email}?subject=FleetPulse%20contact`) :
         </div>
 
         {
-          action && (
-            <form class="card contact__form" method="post" enctype="text/plain" action={action}>
+          mailtoHref && (
+            <form class="card contact__form" data-mailto={mailtoHref}>
               <div class="row">
                 {half.map(
                   (f) =>
@@ -98,6 +97,16 @@ const action = email ? safeUrl(`mailto:${email}?subject=FleetPulse%20contact`) :
     </section>
   )
 }
+
+<script>
+  // A mailto: in the "action" of a form is an insecure request for the browser, so we open it as a link.
+  const form = document.querySelector<HTMLFormElement>(".contact__form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const lines = [...new FormData(form)].map(([name, value]) => `${name}: ${value}`);
+    location.href = `${form.dataset.mailto}?subject=FleetPulse%20contact&body=${encodeURIComponent(lines.join("\n"))}`;
+  });
+</script>
 
 <style>
   .contact {
