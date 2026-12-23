@@ -65,11 +65,12 @@ const { header, items } = Astro.props;
   }
   .side--after {
     border-radius: 0 15px 15px 0;
-    background: var(--color-brand-primary);
-    color: var(--color-text-on-brand);
+    background: linear-gradient(100deg, var(--color-surface-card), var(--color-after-bg));
+    color: var(--color-after-text);
   }
-  .side--after h3 {
-    color: inherit;
+  .side--after :global(svg) {
+    color: var(--color-status-success);
+    stroke-width: 4;
   }
   .label {
     display: flex;
@@ -80,9 +81,6 @@ const { header, items } = Astro.props;
   .side:not(.side--after) .icon-tile {
     background: var(--color-status-danger-bg);
     color: var(--color-status-danger);
-  }
-  .side:not(.side--after) h3 {
-    color: var(--color-text-primary);
   }
   @media (max-width: 719px) {
     .pair {

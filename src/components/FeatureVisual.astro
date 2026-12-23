@@ -364,14 +364,34 @@ const alerts = [
     }
   }
 
-  /* In the rows of Features.astro the example is narrower */
-  @media (hover: hover) and (min-width: 1024px) {
-    .map {
-      top: -640px;
-      left: -430px;
+  /* The example of an open square card in Features.astro */
+  @media (hover: hover) and (min-width: 1024px) and (scripting: enabled) {
+    .visual {
+      padding: 32px;
     }
-    .visual--qr {
-      gap: 20px;
+    b,
+    .question,
+    ul li {
+      font-size: 17px;
+    }
+    small:not(.credit) {
+      font-size: 15px;
+    }
+    .panel:not(.data) {
+      padding: 16px 20px;
+    }
+    .tile {
+      width: 44px;
+      height: 44px;
+    }
+    .qr {
+      width: 180px;
+      height: 180px;
+    }
+    .map {
+      top: -560px;
+      left: auto;
+      right: -270px;
     }
   }
 
