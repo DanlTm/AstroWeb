@@ -101,6 +101,10 @@ const planItems = (p: Plan) => [
   .plan--highlight {
     border: 2px solid var(--color-brand-primary);
   }
+  /* The light covers the blue border */
+  .plan--highlight::after {
+    inset: -2px;
+  }
   .plan__top {
     display: flex;
     align-items: center;
