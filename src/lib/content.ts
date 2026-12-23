@@ -105,10 +105,20 @@ export const landingContent: LandingContent = {
       title: "One platform, three kinds of users",
       subtitle: "Each person sees exactly what they need, and nothing more.",
     },
+    benefitsHeader: {
+      eyebrow: "Benefits",
+      title: "What each person gains",
+      subtitle: "Real results for the team in the office, the driver on the road and the customer waiting.",
+    },
     platformsHeader: {
       eyebrow: "Platforms",
       title: "Use FleetPulse wherever you work",
       subtitle: "The same account on the web, on your desktop and on Android.",
+    },
+    technologiesHeader: {
+      eyebrow: "Technologies",
+      title: "Built with proven tools",
+      subtitle: "The technology stack behind the FleetPulse product across web, desktop, mobile and cloud.",
     },
     pricingHeader: {
       eyebrow: "Plans",
@@ -235,6 +245,23 @@ export const landingContent: LandingContent = {
       description: "Follow a shipment with a link or a QR code, without an account.",
     },
   ],
+  benefits: [
+    {
+      icon: "building",
+      title: "The company",
+      description: "Fewer calls to make, faster answers when a truck leaves its route, and a clear history of every trip.",
+    },
+    {
+      icon: "truck",
+      title: "The driver",
+      description: "Less time answering check-in calls, clear routes on the road, and a quick SOS button when help is needed.",
+    },
+    {
+      icon: "package",
+      title: "The final customer",
+      description: "Peace of mind: they see where the shipment is at any time, with no need to call or create an account.",
+    },
+  ],
   platforms: [
     {
       icon: "globe",
@@ -254,6 +281,60 @@ export const landingContent: LandingContent = {
       description: "App for drivers, with location and SOS.",
       linkLabel: "Download the APK",
       linkUrl: DOWNLOAD_URL,
+    },
+  ],
+  technologies: [
+    {
+      icon: "globe",
+      name: "Web",
+      description: "Fast browser apps for fleet teams, customers and the public site.",
+      items: [
+        { text: "React 19" },
+        { text: "TypeScript" },
+        { text: "Vite" },
+        { text: "Leaflet" },
+        { text: "TanStack Query" },
+        { text: "STOMP WebSockets" },
+        { text: "Astro" },
+        { text: "WebAssembly (Rust)" },
+      ],
+    },
+    {
+      icon: "smartphone",
+      name: "Desktop and mobile",
+      description: "One codebase packaged for Windows and Android with native GPS.",
+      items: [
+        { text: "Tauri 2" },
+        { text: "Rust" },
+        { text: "Android" },
+      ],
+    },
+    {
+      icon: "shield",
+      name: "Server",
+      description: "Microservices, authentication, automation, billing and content.",
+      items: [
+        { text: "Java 21" },
+        { text: "Spring Boot 4" },
+        { text: "Spring Cloud" },
+        { text: "Spring AI" },
+        { text: "Keycloak" },
+        { text: "Strapi 5" },
+        { text: "n8n" },
+        { text: "Stripe" },
+        { text: "Sentry" },
+      ],
+    },
+    {
+      icon: "lock",
+      name: "Data",
+      description: "Relational, vector, document, cache and audit storage.",
+      items: [
+        { text: "PostgreSQL + pgvector" },
+        { text: "MongoDB" },
+        { text: "Redis" },
+        { text: "DynamoDB" },
+      ],
     },
   ],
   plans: [

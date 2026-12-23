@@ -1,6 +1,7 @@
 ---
 import About from "../components/About.astro";
 import Audiences from "../components/Audiences.astro";
+import Benefits from "../components/Benefits.astro";
 import Contact from "../components/Contact.astro";
 import Cta from "../components/Cta.astro";
 import Faq from "../components/Faq.astro";
@@ -9,6 +10,7 @@ import Hero from "../components/Hero.astro";
 import Platforms from "../components/Platforms.astro";
 import Pricing from "../components/Pricing.astro";
 import Problems from "../components/Problems.astro";
+import Technologies from "../components/Technologies.astro";
 import Value from "../components/Value.astro";
 import Layout from "../layouts/Layout.astro";
 import { landingContent } from "../lib/content";
@@ -24,7 +26,9 @@ const title = c.page?.seo?.metaTitle || c.site?.siteName || "FleetPulse";
   <Value header={c.page?.valueHeader} items={c.values} />
   <Features header={c.page?.featuresHeader} items={c.features} />
   <Audiences header={c.page?.audiencesHeader} items={c.audiences} />
+  <Benefits header={c.page?.benefitsHeader} items={c.benefits} />
   <Platforms header={c.page?.platformsHeader} items={c.platforms} />
+  <Technologies header={c.page?.technologiesHeader} items={c.technologies} />
   <Pricing
     header={c.page?.pricingHeader}
     plans={c.plans}

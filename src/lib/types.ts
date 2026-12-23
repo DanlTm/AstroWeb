@@ -44,7 +44,9 @@ export type LandingPage = {
   valueHeader?: SectionHeader | null;
   featuresHeader?: SectionHeader | null;
   audiencesHeader?: SectionHeader | null;
+  benefitsHeader?: SectionHeader | null;
   platformsHeader?: SectionHeader | null;
+  technologiesHeader?: SectionHeader | null;
   pricingHeader?: SectionHeader | null;
   gpsOptionsTitle?: string | null;
   faqHeader?: SectionHeader | null;
@@ -75,6 +77,12 @@ export type Platform = Ordered & {
   icon?: string | null;
   linkLabel?: string | null;
   linkUrl?: string | null;
+};
+export type TechGroup = Ordered & {
+  name: string;
+  description?: string | null;
+  icon?: string | null;
+  items: TextItem[];
 };
 export type Plan = Ordered & {
   name: string;
@@ -108,7 +116,9 @@ export type LandingContent = {
   values: Feature[];
   features: Feature[];
   audiences: Audience[];
+  benefits: Feature[];
   platforms: Platform[];
+  technologies: TechGroup[];
   plans: Plan[];
   gpsOptions: GpsOption[];
   faqs: Faq[];
