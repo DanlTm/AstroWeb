@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatMoney } from "../lib/format";
 import type { Plan } from "../lib/types";
 import styles from "./PriceCalculator.module.css";
@@ -12,13 +12,16 @@ export default function PriceCalculator({ plans, gpsDevicePrice }: Props) {
   const [slug, setSlug] = useState((plans.find((p) => p.highlighted) ?? plans[0]).slug);
   const [useGps, setUseGps] = useState(false);
   const [wanted, setWanted] = useState(10);
+  // Effects run only in the browser. Before that, a click would mark an option and not change the price.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   const plan = plans.find((p) => p.slug === slug) ?? plans[0];
   const vehicles = Math.min(wanted, plan.maxVehicles);
   const monthly = vehicles * (useGps ? plan.gpsPricePerVehicle : plan.pricePerVehicle);
 
   return (
-    <div className={styles.calculator}>
+    <div className={styles.calculator} inert={!ready}>
       <h3>Estimate your price</h3>
 
       <label className={styles.field}>

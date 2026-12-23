@@ -81,7 +81,7 @@ const planItems = (p: Plan) => [
             <Image class="map-image" src={heroMap} alt="" widths={[1250, 1800]} sizes="1250px" />
             <div class="estimate__panel glass">
               <div class="glass__center">
-                <PriceCalculator client:visible plans={plans} gpsDevicePrice={gpsDevicePrice} />
+                <PriceCalculator client:visible={{ rootMargin: "600px" }} plans={plans} gpsDevicePrice={gpsDevicePrice} />
               </div>
             </div>
             <a class="estimate__credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
