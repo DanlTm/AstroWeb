@@ -34,7 +34,7 @@ export type Hero = {
   subtitle?: string | null;
   primaryCta?: Link | null;
   secondaryCta?: Link | null;
-  trustItems: TextItem[];
+  ctaNote?: string | null;
 };
 
 export type LandingPage = {
@@ -46,11 +46,11 @@ export type LandingPage = {
   audiencesHeader?: SectionHeader | null;
   platformsHeader?: SectionHeader | null;
   pricingHeader?: SectionHeader | null;
+  plansNote?: string | null;
   gpsOptionsTitle?: string | null;
   faqHeader?: SectionHeader | null;
   finalCtaTitle?: string | null;
   finalCtaText?: string | null;
-  finalCtaPrimary?: Link | null;
 };
 
 type Ordered = { order?: number | null };
@@ -62,12 +62,7 @@ export type ProblemSolution = Ordered & {
   solutionText?: string | null;
   icon?: string | null;
 };
-export type Feature = Ordered & {
-  title: string;
-  description?: string | null;
-  icon?: string | null;
-  image?: ImageMetadata | null;
-};
+export type Feature = Ordered & { title: string; description?: string | null; icon?: string | null };
 export type Audience = Ordered & { role: string; title: string; description?: string | null; icon?: string | null };
 export type Platform = Ordered & {
   name: string;

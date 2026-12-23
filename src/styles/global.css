@@ -313,6 +313,20 @@ img {
   background: var(--color-brand-primary);
 }
 
+/* Short benefit next to a main button */
+.cta-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font: 600 16px/24px var(--font-body);
+}
+
+.cta-note svg {
+  flex: none;
+  color: var(--color-accent-live);
+}
+
 /* Only visible when the keyboard reaches it */
 .btn.skip-link {
   position: fixed;
