@@ -1,14 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import quitoMap from "../assets/quito-map.png";
-import { appLink, isExternal } from "../lib/format";
 import type { LandingPage } from "../lib/types";
 
 interface Props {
   page: LandingPage | null;
 }
 const { page } = Astro.props;
-const buttonUrl = appLink(page?.finalCtaPrimary?.url ?? "");
 ---
 
 {
@@ -25,16 +23,6 @@ const buttonUrl = appLink(page?.finalCtaPrimary?.url ?? "");
         <div class="cta__copy">
           <h2 id="cta-title">{page.finalCtaTitle}</h2>
           {page.finalCtaText && <p>{page.finalCtaText}</p>}
-          {page.finalCtaPrimary && (
-            <a
-              class="btn btn--primary"
-              href={buttonUrl}
-              target={isExternal(buttonUrl) ? "_blank" : undefined}
-              rel={isExternal(buttonUrl) ? "noopener" : undefined}
-            >
-              {page.finalCtaPrimary.label}
-            </a>
-          )}
         </div>
       </div>
       <a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
@@ -68,9 +56,6 @@ const buttonUrl = appLink(page?.finalCtaPrimary?.url ?? "");
     gap: 20px;
     justify-items: start;
     max-width: 480px;
-  }
-  .btn {
-    margin-top: 16px;
   }
   p {
     font-size: 20px;
