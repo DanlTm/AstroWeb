@@ -79,7 +79,7 @@ export const landingContent: LandingContent = {
     problemsHeader: {
       eyebrow: "The problem today",
       title: "Tracking trucks by phone is slow and blind",
-      subtitle: "We listened to a freight company with 15 trucks. These are the three problems FleetPulse solves first.",
+      subtitle: "Three problems of tracking trucks by phone, and what changes with FleetPulse.",
     },
     featuresHeader: {
       eyebrow: "Features",
