@@ -1,5 +1,5 @@
 ---
-import { appLink } from "../lib/format";
+import { appLink, signInUrl } from "../lib/format";
 import type { SiteSetting } from "../lib/types";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
@@ -33,6 +33,13 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
         <Icon name="moon" class="header__moon" />
         <Icon name="sun" class="header__sun" />
       </button>
+      {
+        site?.signInLabel && (
+          <a class="btn" href={signInUrl(site)} data-testid="sign-in" data-sign-in>
+            {site.signInLabel}
+          </a>
+        )
+      }
     </div>
 
     <button class="header__icon header__menu" type="button" popovertarget="menu" aria-label="Open menu">
@@ -45,8 +52,18 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 <nav class="menu glass" id="menu" popover aria-label="Mobile">
   <div class="menu__links">
     {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
+    {site?.signInLabel && <a class="btn" href={signInUrl(site)} data-sign-in>{site.signInLabel}</a>}
   </div>
 </nav>
+
+<dialog class="card offline-dialog" id="app-offline-dialog" aria-labelledby="offline-title">
+  <h3 id="offline-title">We are not online right now</h3>
+  <p>The FleetPulse app servers are currently turned off, so Sign in is unavailable at the moment. Please try again later or contact us below.</p>
+  <div class="offline-dialog__actions">
+    <a class="btn btn--primary" href="/#contact" data-offline-close>Contact us</a>
+    <button class="btn" type="button" data-offline-close>Close</button>
+  </div>
+</dialog>
 
 <script>
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
@@ -56,6 +73,29 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   });
   const menu = document.getElementById("menu");
   menu?.addEventListener("click", () => menu.hidePopover());
+
+  const offlineDialog = document.getElementById("app-offline-dialog") as HTMLDialogElement | null;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-sign-in]")) {
+    link.addEventListener("click", async (event) => {
+      event.preventDefault();
+      try {
+        const res = await fetch(link.href, { method: "HEAD", signal: AbortSignal.timeout(4000) });
+        if (res.ok) {
+          window.location.href = link.href;
+          return;
+        }
+      } catch {
+        // Server unreachable or returned an error (e.g. 502 while AWS instances are off)
+      }
+      offlineDialog?.showModal();
+    });
+  }
+  for (const btn of offlineDialog?.querySelectorAll("[data-offline-close]") ?? []) {
+    btn.addEventListener("click", () => offlineDialog?.close());
+  }
+  offlineDialog?.addEventListener("click", (event) => {
+    if (event.target === offlineDialog) offlineDialog.close();
+  });
 </script>
 
 <style>
@@ -152,7 +192,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     gap: 4px;
     padding: 20px;
   }
-  .menu__links > a {
+  .menu__links > a:not(.btn) {
     padding: 12px 8px;
     font: 700 20px/28px var(--font-body);
     text-decoration: none;
@@ -163,7 +203,8 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     }
   }
   @media (max-width: 1023px) {
-    .header__nav {
+    .header__nav,
+    .header__actions .btn {
       display: none;
     }
     .header__inner {
@@ -179,5 +220,24 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     .header__menu {
       display: grid;
     }
+  }
+  .offline-dialog {
+    margin: auto;
+    max-width: 440px;
+    width: calc(100% - 32px);
+    color: var(--color-text-primary);
+  }
+  .offline-dialog::backdrop {
+    background: rgba(5, 10, 20, 0.6);
+  }
+  .offline-dialog p {
+    margin-top: 12px;
+    color: var(--color-text-secondary);
+  }
+  .offline-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
   }
 </style>
