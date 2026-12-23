@@ -29,19 +29,6 @@
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-/* The hero toast and phone stay light in dark mode */
-:root[data-theme="dark"] .toast,
-:root[data-theme="dark"] .phone__screen {
-  --color-text-primary: #1e2633;
-  --color-text-muted: #626d7c;
-  --color-text-brand: #3b62ad;
-  --color-border-default: #e2e6ec;
-  --color-brand-primary: #3b62ad;
-  --color-status-danger: #c65a54;
-  --color-status-danger-bg: #faedec;
-  --color-status-success: #3c9468;
-}
-
 *,
 *::before,
 *::after {
