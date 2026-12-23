@@ -28,7 +28,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     }
 
     <div class="header__actions">
-      <button class="header__theme" type="button" id="theme-toggle" aria-label="Switch light or dark mode">
+      <button class="header__icon" type="button" id="theme-toggle" aria-label="Switch light or dark mode">
         <Icon name="moon" class="header__moon" />
         <Icon name="sun" class="header__sun" />
       </button>
@@ -41,15 +41,17 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
       }
     </div>
 
-    <details class="header__mobile">
-      <summary aria-label="Open menu"><Icon name="menu" size={24} /></summary>
-      <div class="header__sheet">
-        {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
-        {site?.signInLabel && <a class="btn" href={signInUrl(site)}>{site.signInLabel}</a>}
-      </div>
-    </details>
+    <button class="header__icon header__menu" type="button" popovertarget="menu" aria-label="Open menu">
+      <Icon name="menu" size={24} />
+    </button>
   </div>
 </header>
+
+{/* Outside the header: glass inside glass cannot see the page behind it */}
+<nav class="menu glass" id="menu" popover aria-label="Mobile">
+  {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
+  {site?.signInLabel && <a class="btn" href={signInUrl(site)}>{site.signInLabel}</a>}
+</nav>
 
 <script>
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
@@ -57,6 +59,8 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("fleetpulse-theme", theme);
   });
+  const menu = document.getElementById("menu");
+  menu?.addEventListener("click", () => menu.hidePopover());
 </script>
 
 <style>
@@ -95,7 +99,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     display: flex;
     gap: 12px;
   }
-  .header__theme {
+  .header__icon {
     display: grid;
     place-items: center;
     width: 56px;
@@ -106,7 +110,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     color: var(--color-text-primary);
     cursor: pointer;
   }
-  .header__theme:hover {
+  .header__icon:hover {
     background: var(--color-brand-primary-soft);
   }
   /* Show the icon of the mode you will change to */
@@ -114,37 +118,30 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   :global([data-theme="dark"] .header__moon) {
     display: none;
   }
-  .header__mobile {
-    display: none;
-    position: relative;
-  }
-  .header__mobile summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 8px;
-  }
-  .header__mobile summary::-webkit-details-marker {
+  .header__menu {
     display: none;
   }
-  .header__sheet {
-    position: absolute;
-    right: 0;
-    top: 56px;
-    width: min(320px, calc(100vw - 32px));
-    display: grid;
-    gap: 12px;
+  .menu {
+    position: fixed;
+    inset: 104px 12px auto;
+    width: auto;
+    margin: 0;
     padding: 20px;
-    background: var(--color-surface-card);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    --glass-tint: 65%;
+    --glass-blur: 12px;
+    border-radius: 20px;
+    color: var(--color-text-primary);
   }
-  .header__sheet > a:not(.btn) {
-    text-decoration: none;
+  .menu:popover-open {
+    display: grid;
+    gap: 4px;
+  }
+  .menu > a:not(.btn) {
+    padding: 12px 8px;
     font: 700 20px/28px var(--font-body);
-    padding: 6px 0;
+    text-decoration: none;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .header__nav,
     .header__actions .btn {
       display: none;
@@ -155,12 +152,12 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     .header__actions {
       margin-left: auto;
     }
-    .header__theme {
+    .header__icon {
       width: 44px;
       height: 44px;
     }
-    .header__mobile {
-      display: block;
+    .header__menu {
+      display: grid;
     }
   }
 </style>

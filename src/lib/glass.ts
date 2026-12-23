@@ -51,7 +51,7 @@ if (brands?.some((b) => b.brand === "Chromium")) {
       const [w, h] = [el.offsetWidth, el.offsetHeight];
       if (!w || !h) return;
       holder.innerHTML = lensFilter(`glass-${i}`, w, h, Math.min(parseFloat(getComputedStyle(el).borderRadius), h / 2));
-      el.style.backdropFilter = `url(#glass-${i}) blur(1px) var(--glass-light)`;
+      el.style.backdropFilter = `url(#glass-${i}) blur(var(--glass-blur, 1px)) var(--glass-light)`;
     }).observe(el);
   });
 }

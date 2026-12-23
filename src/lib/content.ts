@@ -9,11 +9,13 @@ import phonePhoto from "../assets/plans/phone.jpg";
 import type { LandingContent } from "./types";
 
 const DOWNLOAD_URL = "https://github.com/DesarrolloSTB/fleetpulse/releases";
+const CONTACT_EMAIL = "hello@fleetpulse.app";
 
 export const landingContent: LandingContent = {
   site: {
     siteName: "FleetPulse",
     menuLinks: [
+      { label: "About", url: "#about" },
       { label: "Features", url: "#features" },
       { label: "Plans", url: "#plans" },
       { label: "Contact", url: "#contact" },
@@ -23,7 +25,7 @@ export const landingContent: LandingContent = {
     contactEyebrow: "Contact",
     contactTitle: "Let's talk about your fleet",
     contactText: "Tell us how many vehicles you have and how you track them today. We will show you FleetPulse working with your own trucks.",
-    contactEmail: "hello@fleetpulse.app",
+    contactEmail: CONTACT_EMAIL,
     contactLocation: "Quito, Ecuador",
     formName: { label: "Name", placeholder: "Your name" },
     formCompany: { label: "Company", placeholder: "Company name" },
@@ -42,10 +44,12 @@ export const landingContent: LandingContent = {
         ],
       },
       {
-        title: "Company",
+        title: "Project",
         links: [
+          { label: "About", url: "#about" },
           { label: "Who it is for", url: "#who-it-is-for" },
-          { label: "Contact", url: "#contact" },
+          { label: "GitHub repository", url: "https://github.com/DanlTm/AstroWeb" },
+          { label: CONTACT_EMAIL, url: `mailto:${CONTACT_EMAIL}` },
         ],
       },
       {
@@ -57,7 +61,7 @@ export const landingContent: LandingContent = {
       },
     ],
     copyright: "© 2026 FleetPulse. All rights reserved.",
-    footerNote: "Made in Ecuador",
+    footerNote: "Web Programming project · Universidad Central del Ecuador",
   },
   hero: {
     badge: "Live GPS fleet tracking",
