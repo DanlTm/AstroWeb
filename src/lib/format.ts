@@ -1,7 +1,7 @@
 // Same helpers as in FleetPulse (apps/landing/src/lib/format.ts), only the ones used here.
-import type { GpsOption } from "./types";
+import type { GpsOption, SiteSetting } from "./types";
 
-const APP_URL = "https://fleetpulse.systems/app/";
+const APP_URL = "https://qa.fleetpulse.systems/app/";
 
 const SYMBOLS: Record<string, string> = { USD: "$", EUR: "€" };
 
@@ -29,6 +29,10 @@ export function isExternal(url: string | null | undefined): boolean {
 /** The content stores app links as paths (`/app/`); here they go to the published app. */
 export function appLink(url: string): string {
   return safeUrl(url).replace(/^\/app\//, APP_URL);
+}
+
+export function signInUrl(site: Pick<SiteSetting, "signInUrl"> | null): string {
+  return appLink(site?.signInUrl || "/app/");
 }
 
 /** Link of a "Choose plan" button: the contact form, while the app is not online. */
