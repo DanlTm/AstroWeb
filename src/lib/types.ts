@@ -25,7 +25,6 @@ export type SiteSetting = {
   footerText?: string | null;
   footerColumns: LinkGroup[];
   copyright?: string | null;
-  footerNote?: string | null;
 };
 
 export type Hero = {
@@ -42,6 +41,7 @@ export type LandingPage = {
   aboutHeader?: SectionHeader | null;
   problemsHeader?: SectionHeader | null;
   valueHeader?: SectionHeader | null;
+  howHeader?: SectionHeader | null;
   featuresHeader?: SectionHeader | null;
   audiencesHeader?: SectionHeader | null;
   platformsHeader?: SectionHeader | null;
@@ -101,6 +101,7 @@ export type LandingContent = {
   about: Feature[];
   problems: ProblemSolution[];
   values: Feature[];
+  steps: Feature[];
   features: Feature[];
   audiences: Audience[];
   platforms: Platform[];

@@ -56,7 +56,6 @@ export const landingContent: LandingContent = {
       },
     ],
     copyright: "© 2026 FleetPulse. All rights reserved.",
-    footerNote: "Web Programming project · Universidad Central del Ecuador",
   },
   hero: {
     badge: "Live GPS fleet tracking",
@@ -85,6 +84,11 @@ export const landingContent: LandingContent = {
       eyebrow: "Why FleetPulse",
       title: "Start small and keep one system",
       subtitle: "Four decisions that make it easy to start and easy to grow.",
+    },
+    howHeader: {
+      eyebrow: "How it works",
+      title: "Start in three steps",
+      subtitle: "From your first visit to your fleet on the map.",
     },
     featuresHeader: {
       eyebrow: "Features",
@@ -172,6 +176,23 @@ export const landingContent: LandingContent = {
       icon: "message",
       title: "Ask in your own words",
       description: "In the Business plan, write a question about your fleet and the assistant looks for the answer.",
+    },
+  ],
+  steps: [
+    {
+      icon: "check",
+      title: "Choose a plan",
+      description: "Pick the plan that fits your number of vehicles.",
+    },
+    {
+      icon: "smartphone",
+      title: "Connect your vehicles",
+      description: "Use the driver's phone or a GPS device.",
+    },
+    {
+      icon: "map",
+      title: "Follow every trip",
+      description: "See your fleet on the live map and share a link with your customer.",
     },
   ],
   features: [
