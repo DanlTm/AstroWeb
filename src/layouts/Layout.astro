@@ -18,6 +18,12 @@ const { title, description, site } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Set light or dark before the first paint: the saved choice, or the one of the system
+      const saved = localStorage.getItem("fleetpulse-theme");
+      const light = saved ? saved === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = light ? "light" : "dark";
+    </script>
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -29,8 +35,9 @@ const { title, description, site } = Astro.props;
     />
   </head>
   <body>
+    <a class="skip-link btn" href="#main">Skip to content</a>
     <SiteHeader site={site} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter site={site} />

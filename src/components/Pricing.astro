@@ -78,7 +78,7 @@ const planItems = (p: Plan) => [
 
         {plans.length > 0 && (
           <div class="estimate">
-            <Image src={heroMap} alt="" widths={[1250, 1800]} sizes="1250px" />
+            <Image class="map-image" src={heroMap} alt="" widths={[1250, 1800]} sizes="1250px" />
             <div class="estimate__panel glass">
               <PriceCalculator client:visible plans={plans} gpsDevicePrice={gpsDevicePrice} />
             </div>

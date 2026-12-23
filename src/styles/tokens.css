@@ -33,6 +33,14 @@
   --color-status-danger: #e2665e;
   --color-status-danger-bg: #432c3a;
 
+  /* Glass, map and calculator controls */
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 12px 32px rgba(5, 10, 20, 0.4);
+  --glass-light: saturate(170%) brightness(0.9);
+  --map-filter: none;
+  --color-control-bg: rgba(5, 10, 20, 0.35);
+  --color-control-track: rgba(5, 10, 20, 0.55);
+
   /* Shadows */
   --shadow-card: 0 12px 32px rgba(5, 10, 20, 0.28);
   --shadow-raised: 0 16px 40px rgba(47, 102, 224, 0.35);
@@ -44,4 +52,44 @@
   /* Radius */
   --radius-card: 16px;
   --radius-button: 12px;
+}
+
+/* Light mode: only the colors change. Layout.astro and SiteHeader.astro set data-theme. */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-brand-primary-soft: #dfe9fc;
+
+  --color-text-brand: #2457c5;
+  --color-text-primary: #17202e;
+  --color-text-secondary: #435064;
+  --color-text-muted: #55627a;
+  --color-text-on-inverse: #17202e;
+  --color-text-on-inverse-muted: #3d4a60;
+
+  --color-bg-page: #f6f8fc;
+  --color-bg-subtle: #e9eff9;
+  --color-bg-inverse: #dbe8fb;
+  --color-bg-inverse-raised: #f6f8fc;
+  --color-surface-card: #ffffff;
+
+  --color-border-default: #d5deec;
+  --color-border-strong: #7486a5;
+  --color-border-inverse: #c3cfe2;
+
+  --color-accent-live: #0b7a74;
+  --color-status-success: #1b7a5e;
+  --color-status-danger: #c0433b;
+  --color-status-danger-bg: #fbe6e4;
+
+  /* The same dark map with its lightness inverted, so there is no second image */
+  --map-filter: invert(1) hue-rotate(180deg) brightness(1.08);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 0 0 1px rgba(36, 60, 110, 0.12), 0 12px 32px rgba(36, 60, 110, 0.2);
+  --glass-light: saturate(110%) brightness(1.03);
+  --color-control-bg: rgba(255, 255, 255, 0.6);
+  --color-control-track: rgba(36, 60, 110, 0.25);
+
+  --shadow-card: 0 8px 24px rgba(36, 60, 110, 0.08);
+  --shadow-raised: 0 16px 40px rgba(47, 102, 224, 0.22);
 }

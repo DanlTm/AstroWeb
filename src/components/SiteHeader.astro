@@ -28,6 +28,10 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     }
 
     <div class="header__actions">
+      <button class="header__theme" type="button" id="theme-toggle" aria-label="Switch light or dark mode">
+        <Icon name="moon" class="header__moon" />
+        <Icon name="sun" class="header__sun" />
+      </button>
       {
         site?.signInLabel && (
           <a class="btn" href={signInUrl(site)} data-testid="sign-in">
@@ -46,6 +50,14 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     </details>
   </div>
 </header>
+
+<script>
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("fleetpulse-theme", theme);
+  });
+</script>
 
 <style>
   .header {
@@ -79,6 +91,29 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   .header__nav a:hover {
     background: var(--color-brand-primary-soft);
   }
+  .header__actions {
+    display: flex;
+    gap: 12px;
+  }
+  .header__theme {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  .header__theme:hover {
+    background: var(--color-brand-primary-soft);
+  }
+  /* Show the icon of the mode you will change to */
+  :global([data-theme="light"] .header__sun),
+  :global([data-theme="dark"] .header__moon) {
+    display: none;
+  }
   .header__mobile {
     display: none;
     position: relative;
@@ -111,8 +146,18 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   }
   @media (max-width: 900px) {
     .header__nav,
-    .header__actions {
+    .header__actions .btn {
       display: none;
+    }
+    .header__inner {
+      gap: 4px;
+    }
+    .header__actions {
+      margin-left: auto;
+    }
+    .header__theme {
+      width: 44px;
+      height: 44px;
     }
     .header__mobile {
       display: block;
