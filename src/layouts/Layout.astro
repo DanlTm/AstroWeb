@@ -11,6 +11,8 @@ interface Props {
   site: SiteSetting | null;
 }
 const { title, description, site } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.jpg", Astro.site);
 ---
 
 <!doctype html>
@@ -18,8 +20,25 @@ const { title, description, site } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Set light or dark before the first paint: the saved choice, or the one of the system
+      const saved = localStorage.getItem("fleetpulse-theme");
+      const light = saved ? saved === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = light ? "light" : "dark";
+    </script>
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site?.siteName} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FleetPulse: trucks on a live map of Quito" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +48,9 @@ const { title, description, site } = Astro.props;
     />
   </head>
   <body>
+    <a class="skip-link btn" href="#main">Skip to content</a>
     <SiteHeader site={site} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter site={site} />

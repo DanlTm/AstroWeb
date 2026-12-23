@@ -25,7 +25,7 @@ const planItems = (p: Plan) => [
 
 {
   (plans.length > 0 || gpsOptions.length > 0) && (
-    <section class="section section--subtle" id="plans" aria-labelledby="plans-title">
+    <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="container">
         <SectionHeader header={header} id="plans-title" />
 
@@ -78,9 +78,11 @@ const planItems = (p: Plan) => [
 
         {plans.length > 0 && (
           <div class="estimate">
-            <Image src={heroMap} alt="" widths={[1250, 1800]} sizes="1250px" />
+            <Image class="map-image" src={heroMap} alt="" widths={[1250, 1800]} sizes="1250px" />
             <div class="estimate__panel glass">
-              <PriceCalculator client:visible plans={plans} gpsDevicePrice={gpsDevicePrice} />
+              <div class="glass__center">
+                <PriceCalculator client:visible plans={plans} gpsDevicePrice={gpsDevicePrice} />
+              </div>
             </div>
             <a class="estimate__credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
           </div>
@@ -98,8 +100,6 @@ const planItems = (p: Plan) => [
   }
   .plan--highlight {
     border: 2px solid var(--color-brand-primary);
-    background: linear-gradient(var(--color-brand-primary-soft), var(--color-surface-card) 60%);
-    box-shadow: var(--shadow-raised);
   }
   .plan__top {
     display: flex;
@@ -180,10 +180,8 @@ const planItems = (p: Plan) => [
     object-position: 50% 100%;
   }
   .estimate__panel {
+    --glass-tint: 10%;
     position: relative;
-    --glass-tint: 45%;
-    padding: 32px;
-    border-radius: 20px;
   }
   .estimate__credit {
     position: absolute;
@@ -202,10 +200,8 @@ const planItems = (p: Plan) => [
   }
   @media (max-width: 719px) {
     .estimate {
-      padding: 40px 16px 48px;
-    }
-    .estimate__panel {
-      padding: 24px;
+      --glass-edge: 14px;
+      padding: 40px 12px 48px;
     }
   }
 </style>

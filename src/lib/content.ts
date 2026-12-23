@@ -6,14 +6,16 @@ import smartAlerts from "../assets/features/smart-alerts.png";
 import gpsPhoto from "../assets/plans/gps.jpg";
 import phonePhoto from "../assets/plans/phone.jpg";
 // All the texts of the landing. In FleetPulse, loadLandingContent() returns this same shape from the CMS.
-import type { LandingContent, LegalPage } from "./types";
+import type { LandingContent } from "./types";
 
 const DOWNLOAD_URL = "https://github.com/DesarrolloSTB/fleetpulse/releases";
+const CONTACT_EMAIL = "hello@fleetpulse.app";
 
 export const landingContent: LandingContent = {
   site: {
     siteName: "FleetPulse",
     menuLinks: [
+      { label: "About", url: "#about" },
       { label: "Features", url: "#features" },
       { label: "Plans", url: "#plans" },
       { label: "Contact", url: "#contact" },
@@ -23,7 +25,7 @@ export const landingContent: LandingContent = {
     contactEyebrow: "Contact",
     contactTitle: "Let's talk about your fleet",
     contactText: "Tell us how many vehicles you have and how you track them today. We will show you FleetPulse working with your own trucks.",
-    contactEmail: "hello@fleetpulse.app",
+    contactEmail: CONTACT_EMAIL,
     contactLocation: "Quito, Ecuador",
     formName: { label: "Name", placeholder: "Your name" },
     formCompany: { label: "Company", placeholder: "Company name" },
@@ -42,10 +44,12 @@ export const landingContent: LandingContent = {
         ],
       },
       {
-        title: "Company",
+        title: "Project",
         links: [
+          { label: "About", url: "#about" },
           { label: "Who it is for", url: "#who-it-is-for" },
-          { label: "Contact", url: "#contact" },
+          { label: "GitHub repository", url: "https://github.com/DanlTm/AstroWeb" },
+          { label: CONTACT_EMAIL, url: `mailto:${CONTACT_EMAIL}` },
         ],
       },
       {
@@ -57,7 +61,7 @@ export const landingContent: LandingContent = {
       },
     ],
     copyright: "© 2026 FleetPulse. All rights reserved.",
-    footerNote: "Made in Ecuador",
+    footerNote: "Web Programming project · Universidad Central del Ecuador",
   },
   hero: {
     badge: "Live GPS fleet tracking",
@@ -74,12 +78,22 @@ export const landingContent: LandingContent = {
   page: {
     seo: {
       metaTitle: "FleetPulse – Live GPS fleet tracking",
-      metaDescription: "See every truck on one live map, get alerts and share the location with your customers. Plans from $8 per vehicle per month.",
+      metaDescription: "See every truck on one live map, get alerts and share the location with your customers. Plans from $4 per vehicle per month.",
+    },
+    aboutHeader: {
+      eyebrow: "About",
+      title: "What is FleetPulse?",
+      subtitle: "A platform that receives the location of your vehicles, shows it on a map and tells you when something needs your attention.",
     },
     problemsHeader: {
       eyebrow: "The problem today",
       title: "Tracking trucks by phone is slow and blind",
       subtitle: "Three problems of tracking trucks by phone, and what changes with FleetPulse.",
+    },
+    valueHeader: {
+      eyebrow: "Why FleetPulse",
+      title: "Start small and keep one system",
+      subtitle: "Four decisions that make it easy to start and easy to grow.",
     },
     featuresHeader: {
       eyebrow: "Features",
@@ -107,6 +121,23 @@ export const landingContent: LandingContent = {
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
     finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
   },
+  about: [
+    {
+      icon: "truck",
+      title: "Made for transport",
+      description: "For freight companies with many trucks, and for people who want to protect their own vehicle.",
+    },
+    {
+      icon: "activity",
+      title: "From the road to the map",
+      description: "A GPS device or a phone sends the position. FleetPulse saves it and checks if it needs an alert.",
+    },
+    {
+      icon: "monitor",
+      title: "On the screen you have",
+      description: "Use the browser in the office, the Windows app on your desk and the Android app on the road.",
+    },
+  ],
   problems: [
     {
       icon: "phone",
@@ -128,6 +159,28 @@ export const landingContent: LandingContent = {
       problemText: "Customers call to ask where their shipment is.",
       solution: "Link or QR",
       solutionText: "Send a link or a QR so the customer follows the vehicle without an account.",
+    },
+  ],
+  values: [
+    {
+      icon: "smartphone",
+      title: "Start with the phones you have",
+      description: "You do not need to buy a device first. Add a GPS later, and mix both in the same fleet.",
+    },
+    {
+      icon: "check",
+      title: "A price you can see",
+      description: "The price of each plan is on this page. Calculate your total before you talk to us.",
+    },
+    {
+      icon: "lock",
+      title: "Each person sees only their part",
+      description: "Admins, vehicle owners and drivers use the same system, each one with their own access.",
+    },
+    {
+      icon: "message",
+      title: "Ask in your own words",
+      description: "In the Business plan, write a question about your fleet and the assistant looks for the answer.",
     },
   ],
   features: [
@@ -193,7 +246,7 @@ export const landingContent: LandingContent = {
     {
       icon: "monitor",
       name: "Desktop",
-      description: "App for Windows, macOS and Linux.",
+      description: "App for Windows.",
       linkLabel: "Download",
       linkUrl: DOWNLOAD_URL,
     },
@@ -286,36 +339,3 @@ export const landingContent: LandingContent = {
     },
   ],
 };
-
-export const legalPages: LegalPage[] = [
-  {
-    title: "Privacy policy",
-    slug: "privacy-policy",
-    content: [
-      {
-        type: "paragraph",
-        children: [
-          {
-            type: "text",
-            text: "Draft. FleetPulse stores the location of your vehicles, your account data and your payments only to give you the service. The final text must be reviewed by the Product Owner before going live.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    title: "Terms of use",
-    slug: "terms-of-use",
-    content: [
-      {
-        type: "paragraph",
-        children: [
-          {
-            type: "text",
-            text: "Draft. By using FleetPulse you agree to pay your plan every month and to use the tracking only on vehicles you own or manage. The final text must be reviewed by the Product Owner before going live.",
-          },
-        ],
-      },
-    ],
-  },
-];
