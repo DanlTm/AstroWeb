@@ -1,6 +1,4 @@
 ---
-import Icon from "./Icon.astro";
-
 interface Props {
   name?: string | null;
   inverse?: boolean;
@@ -9,7 +7,11 @@ const { name, inverse = false } = Astro.props;
 ---
 
 <a href="/" class:list={["logo", { "logo--inverse": inverse }]} aria-label={`${name ?? "FleetPulse"} home`}>
-  <span class="logo__mark"><Icon name="activity" size={20} /></span>
+  <span class="logo__mark">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5l5.5 13-5.5-2.8L6.5 18z"></path>
+    </svg>
+  </span>
   <span class="logo__name">{name ?? "FleetPulse"}</span>
 </a>
 
@@ -17,9 +19,10 @@ const { name, inverse = false } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     text-decoration: none;
-    font: 600 20px/28px var(--font-display);
+    font: 800 28px/32px var(--font-display);
+    letter-spacing: -0.02em;
     color: var(--color-text-primary);
   }
   .logo--inverse {
@@ -29,10 +32,10 @@ const { name, inverse = false } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
     background: var(--color-brand-primary);
-    color: #fff;
+    color: var(--color-text-on-brand);
   }
 </style>
