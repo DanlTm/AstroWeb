@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { landingContent, legalPages } from "../../lib/content";
+
+export function getStaticPaths() {
+  return legalPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<Layout title={`${page.title} – FleetPulse`} site={landingContent.site}>
+  <article class="container legal">
+    <h1>{page.title}</h1>
+    {page.content.map((block) => <p>{block.children.map((c) => c.text)}</p>)}
+  </article>
+</Layout>
+
+<style>
+  .legal {
+    max-width: 840px;
+    padding-top: 80px;
+    padding-bottom: 96px;
+    min-height: 50vh;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 50px;
+    margin-bottom: 32px;
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+</style>
