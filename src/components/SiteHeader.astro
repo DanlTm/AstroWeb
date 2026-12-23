@@ -13,8 +13,9 @@ const links = site?.menuLinks ?? [];
 const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 ---
 
+<div class="header__edge" aria-hidden="true"></div>
 <header class="header glass">
-  <div class="container header__inner">
+  <div class="header__inner">
     <Logo name={site?.siteName} />
 
     {
@@ -49,8 +50,10 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 
 {/* Outside the header: glass inside glass cannot see the page behind it */}
 <nav class="menu glass" id="menu" popover aria-label="Mobile">
-  {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
-  {site?.signInLabel && <a class="btn" href={signInUrl(site)}>{site.signInLabel}</a>}
+  <div class="menu__links">
+    {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
+    {site?.signInLabel && <a class="btn" href={signInUrl(site)}>{site.signInLabel}</a>}
+  </div>
 </nav>
 
 <script>
@@ -64,18 +67,40 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 </script>
 
 <style>
+  /* The page dissolves before it goes under the bar, so the glass can stay clear */
+  .header__edge {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 19;
+    height: 128px;
+    background: linear-gradient(var(--color-bg-edge) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* Only with the clear glass: in Firefox and Safari the bar is solid */
+  :global(.lens) .header__edge {
+    animation: appear linear both;
+    animation-timeline: scroll();
+    animation-range: 100px 420px;
+  }
+  @keyframes appear {
+    to {
+      opacity: 0.86;
+    }
+  }
   .header {
+    --glass-tint: 30%;
+    border-radius: 20px;
     position: sticky;
     top: 12px;
     z-index: 20;
     width: min(100% - 24px, 1248px);
     height: 80px;
-    --glass-tint: 60%;
     /* The page starts behind the bar, so the glass has something to show */
     margin: 12px auto -92px;
-    border-radius: 20px;
   }
   .header__inner {
+    padding: 0 12px 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -122,21 +147,20 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     display: none;
   }
   .menu {
+    --glass-tint: 92%;
+    border-radius: 20px;
     position: fixed;
     inset: 104px 12px auto;
     width: auto;
     margin: 0;
-    padding: 20px;
-    --glass-tint: 65%;
-    --glass-blur: 12px;
-    border-radius: 20px;
     color: var(--color-text-primary);
   }
-  .menu:popover-open {
+  .menu__links {
     display: grid;
     gap: 4px;
+    padding: 20px;
   }
-  .menu > a:not(.btn) {
+  .menu__links > a:not(.btn) {
     padding: 12px 8px;
     font: 700 20px/28px var(--font-body);
     text-decoration: none;

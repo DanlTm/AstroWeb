@@ -27,7 +27,7 @@ const buttonUrl = appLink(page?.finalCtaPrimary?.url ?? "");
           {page.finalCtaText && <p>{page.finalCtaText}</p>}
           {page.finalCtaPrimary && (
             <a
-              class="btn btn--primary glass"
+              class="btn btn--primary"
               href={buttonUrl}
               target={isExternal(buttonUrl) ? "_blank" : undefined}
               rel={isExternal(buttonUrl) ? "noopener" : undefined}
@@ -58,7 +58,7 @@ const buttonUrl = appLink(page?.finalCtaPrimary?.url ?? "");
     height: 100%;
     object-fit: cover;
     object-position: 100% 15%;
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.12) 25%, #000 60%);
+    mask-image: linear-gradient(to right, transparent 32%, #000 60%);
   }
   .container {
     position: relative;
