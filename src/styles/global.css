@@ -111,6 +111,75 @@ img {
   margin-bottom: 12px;
 }
 
+/* Under the pointer the card grows a little, the title goes up and the image fills the rest */
+.card--grow {
+  position: relative;
+  min-height: 264px;
+  overflow: hidden;
+}
+
+.card__image {
+  position: absolute;
+  inset: 72px 0 0;
+  width: 100%;
+  height: calc(100% - 72px);
+  object-fit: cover;
+  opacity: 0;
+}
+
+.card--grow,
+.card--grow > * {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card--grow:is(:hover, :focus-visible) {
+    z-index: 1;
+    border-color: var(--color-text-brand);
+    transform: scale(1.03);
+  }
+
+  .card--grow:is(:hover, :focus-visible) > .card__image {
+    opacity: 1;
+  }
+
+  .card--grow:is(:hover, :focus-visible) > .icon-tile {
+    opacity: 0;
+  }
+
+  .card--grow:is(:hover, :focus-visible) > :is(h3, h4) {
+    transform: translateY(-80px);
+  }
+}
+
+/* Touch screens have no pointer, so the image is always visible */
+@media (hover: none) {
+  .card.card--grow {
+    padding-top: 0;
+  }
+
+  .card__image {
+    position: static;
+    grid-column: 1 / -1;
+    width: calc(100% + 64px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 2;
+    margin: 0 -32px 12px;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--grow,
+  .card--grow > * {
+    transition: none;
+  }
+}
+
 .icon-tile {
   display: inline-flex;
   align-items: center;

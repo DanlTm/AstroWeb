@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import type { Feature, SectionHeader as Header } from "../lib/types";
 import Icon from "./Icon.astro";
 import SectionHeader from "./SectionHeader.astro";
@@ -17,7 +18,8 @@ const { header, items } = Astro.props;
         <SectionHeader header={header} id="features-title" />
         <div class="features">
           {items.map((f) => (
-            <article class="card card--stack">
+            <article class="card card--stack card--grow" tabindex="0">
+              {f.image && <Image class="card__image" src={f.image} alt="" widths={[800, 1600]} sizes="800px" />}
               <span class="icon-tile">
                 <Icon name={f.icon} />
               </span>

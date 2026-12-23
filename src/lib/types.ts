@@ -61,7 +61,12 @@ export type ProblemSolution = Ordered & {
   solutionText?: string | null;
   icon?: string | null;
 };
-export type Feature = Ordered & { title: string; description?: string | null; icon?: string | null };
+export type Feature = Ordered & {
+  title: string;
+  description?: string | null;
+  icon?: string | null;
+  image?: ImageMetadata | null;
+};
 export type Audience = Ordered & { role: string; title: string; description?: string | null; icon?: string | null };
 export type Platform = Ordered & {
   name: string;

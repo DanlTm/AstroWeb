@@ -1,3 +1,8 @@
+import aiAssistant from "../assets/features/ai-assistant.png";
+import customerLink from "../assets/features/customer-link.png";
+import liveMap from "../assets/features/live-map.png";
+import routeHistory from "../assets/features/route-history.png";
+import smartAlerts from "../assets/features/smart-alerts.png";
 // All the texts of the landing. In FleetPulse, loadLandingContent() returns this same shape from the CMS.
 import type { LandingContent, LegalPage } from "./types";
 
@@ -128,26 +133,31 @@ export const landingContent: LandingContent = {
       icon: "map",
       title: "Live map",
       description: "See every vehicle with its speed, ignition, battery and last report.",
+      image: liveMap,
     },
     {
       icon: "history",
       title: "Trips and route history",
       description: "Plan trips and review the routes of the last 7, 30 or 90 days.",
+      image: routeHistory,
     },
     {
       icon: "bell",
       title: "Smart alerts",
       description: "SOS, off route, over speed, low battery, engine on and no signal.",
+      image: smartAlerts,
     },
     {
       icon: "qr",
       title: "Customer link and QR",
       description: "Share a trip or a vehicle with a link or a QR code.",
+      image: customerLink,
     },
     {
       icon: "sparkles",
       title: "AI assistant",
       description: "Ask questions about your fleet and get a daily report.",
+      image: aiAssistant,
     },
   ],
   audiences: [
