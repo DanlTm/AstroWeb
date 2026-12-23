@@ -17,8 +17,6 @@ export const landingContent: LandingContent = {
       { label: "Team", url: "#team" },
       { label: "Contact", url: "#contact" },
     ],
-    signInLabel: "Sign in",
-    signInUrl: "/app/",
     contactEyebrow: "Contact",
     contactTitle: "Let's talk about your fleet",
     contactText: "Tell us how many vehicles you have and how you track them today. We will show you FleetPulse working with your own trucks.",

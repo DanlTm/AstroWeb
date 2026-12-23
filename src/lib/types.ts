@@ -9,8 +9,6 @@ export type FormField = { label: string; placeholder?: string | null };
 export type SiteSetting = {
   siteName: string;
   menuLinks: Link[];
-  signInLabel: string;
-  signInUrl?: string | null;
   contactEyebrow?: string | null;
   contactTitle?: string | null;
   contactText?: string | null;
