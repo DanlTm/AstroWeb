@@ -1,3 +1,10 @@
+import aiAssistant from "../assets/features/ai-assistant.png";
+import customerLink from "../assets/features/customer-link.png";
+import liveMap from "../assets/features/live-map.png";
+import routeHistory from "../assets/features/route-history.png";
+import smartAlerts from "../assets/features/smart-alerts.png";
+import gpsPhoto from "../assets/plans/gps.jpg";
+import phonePhoto from "../assets/plans/phone.jpg";
 // All the texts of the landing. In FleetPulse, loadLandingContent() returns this same shape from the CMS.
 import type { LandingContent, LegalPage } from "./types";
 
@@ -128,26 +135,31 @@ export const landingContent: LandingContent = {
       icon: "map",
       title: "Live map",
       description: "See every vehicle with its speed, ignition, battery and last report.",
+      image: liveMap,
     },
     {
       icon: "history",
       title: "Trips and route history",
       description: "Plan trips and review the routes of the last 7, 30 or 90 days.",
+      image: routeHistory,
     },
     {
       icon: "bell",
       title: "Smart alerts",
       description: "SOS, off route, over speed, low battery, engine on and no signal.",
+      image: smartAlerts,
     },
     {
       icon: "qr",
       title: "Customer link and QR",
       description: "Share a trip or a vehicle with a link or a QR code.",
+      image: customerLink,
     },
     {
       icon: "sparkles",
       title: "AI assistant",
       description: "Ask questions about your fleet and get a daily report.",
+      image: aiAssistant,
     },
   ],
   audiences: [
@@ -249,12 +261,14 @@ export const landingContent: LandingContent = {
       price: 0,
       billing: "free",
       description: "Every plan. The Android app sends the location while sharing is on.",
+      image: phonePhoto,
     },
     {
       name: "Buy the GPS installed",
       price: 89,
       billing: "once",
       description: "WanWay GS10G with installation, setup and 1 year of warranty. It is yours. The SIM card is in the monthly price.",
+      image: gpsPhoto,
     },
   ],
   faqs: [

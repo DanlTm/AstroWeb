@@ -61,7 +61,12 @@ export type ProblemSolution = Ordered & {
   solutionText?: string | null;
   icon?: string | null;
 };
-export type Feature = Ordered & { title: string; description?: string | null; icon?: string | null };
+export type Feature = Ordered & {
+  title: string;
+  description?: string | null;
+  icon?: string | null;
+  image?: ImageMetadata | null;
+};
 export type Audience = Ordered & { role: string; title: string; description?: string | null; icon?: string | null };
 export type Platform = Ordered & {
   name: string;
@@ -85,6 +90,7 @@ export type GpsOption = Ordered & {
   price: number | string;
   billing: "free" | "once" | "monthly";
   description?: string | null;
+  image?: ImageMetadata | null;
   personalOnly?: boolean | null;
 };
 export type Faq = Ordered & { question: string; answer: string };
