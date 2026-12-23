@@ -27,11 +27,10 @@ const mailtoHref = email ? safeUrl(`mailto:${email}`) : undefined;
   site?.contactTitle && (
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact">
-        <div class="contact__copy">
-          <SectionHeader
-            header={{ eyebrow: site.contactEyebrow, title: site.contactTitle, subtitle: site.contactText }}
-            id="contact-title"
-          />
+        <SectionHeader
+          header={{ eyebrow: site.contactEyebrow, title: site.contactTitle, subtitle: site.contactText }}
+          id="contact-title"
+        >
           {mailtoHref && (
             <a class="contact__line" href={mailtoHref}>
               <span class="icon-tile">
@@ -48,7 +47,7 @@ const mailtoHref = email ? safeUrl(`mailto:${email}`) : undefined;
               {site.contactLocation}
             </p>
           )}
-        </div>
+        </SectionHeader>
 
         {
           mailtoHref && (
@@ -113,12 +112,8 @@ const mailtoHref = email ? safeUrl(`mailto:${email}`) : undefined;
     display: grid;
     grid-template-columns: minmax(0, 560px) minmax(0, 560px);
     justify-content: space-between;
+    align-items: start;
     gap: 64px;
-  }
-  .contact__copy {
-    display: grid;
-    gap: 20px;
-    align-content: start;
   }
   .contact__line {
     display: inline-flex;
