@@ -1,5 +1,5 @@
 ---
-import { appLink } from "../lib/format";
+import { appLink, signInUrl } from "../lib/format";
 import type { SiteSetting } from "../lib/types";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
@@ -33,6 +33,13 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
         <Icon name="moon" class="header__moon" />
         <Icon name="sun" class="header__sun" />
       </button>
+      {
+        site?.signInLabel && (
+          <a class="btn" href={signInUrl(site)} data-testid="sign-in">
+            {site.signInLabel}
+          </a>
+        )
+      }
     </div>
 
     <button class="header__icon header__menu" type="button" popovertarget="menu" aria-label="Open menu">
@@ -45,6 +52,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 <nav class="menu glass" id="menu" popover aria-label="Mobile">
   <div class="menu__links">
     {links.map((l) => <a href={href(l.url)}>{l.label}</a>)}
+    {site?.signInLabel && <a class="btn" href={signInUrl(site)}>{site.signInLabel}</a>}
   </div>
 </nav>
 
@@ -152,7 +160,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     gap: 4px;
     padding: 20px;
   }
-  .menu__links > a {
+  .menu__links > a:not(.btn) {
     padding: 12px 8px;
     font: 700 20px/28px var(--font-body);
     text-decoration: none;
@@ -163,7 +171,8 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     }
   }
   @media (max-width: 1023px) {
-    .header__nav {
+    .header__nav,
+    .header__actions .btn {
       display: none;
     }
     .header__inner {
