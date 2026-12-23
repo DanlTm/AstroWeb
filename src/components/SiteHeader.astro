@@ -165,6 +165,11 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     font: 700 20px/28px var(--font-body);
     text-decoration: none;
   }
+  @media (max-width: 1199px) {
+    .header__nav a {
+      padding: 12px 10px;
+    }
+  }
   @media (max-width: 1023px) {
     .header__nav,
     .header__actions .btn {

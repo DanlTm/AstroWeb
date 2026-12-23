@@ -4,6 +4,7 @@ import Audiences from "../components/Audiences.astro";
 import Benefits from "../components/Benefits.astro";
 import Contact from "../components/Contact.astro";
 import Cta from "../components/Cta.astro";
+import Demo from "../components/Demo.astro";
 import Faq from "../components/Faq.astro";
 import Features from "../components/Features.astro";
 import Hero from "../components/Hero.astro";
@@ -28,6 +29,7 @@ const title = c.page?.seo?.metaTitle || c.site?.siteName || "FleetPulse";
   <Value header={c.page?.valueHeader} items={c.values} />
   <HowItWorks header={c.page?.howHeader} items={c.steps} />
   <Features header={c.page?.featuresHeader} items={c.features} />
+  <Demo header={c.page?.demoHeader} items={c.demo} />
   <Audiences header={c.page?.audiencesHeader} items={c.audiences} />
   <Benefits header={c.page?.benefitsHeader} items={c.benefits} />
   <Platforms header={c.page?.platformsHeader} items={c.platforms} />

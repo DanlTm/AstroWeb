@@ -43,6 +43,7 @@ export type LandingPage = {
   valueHeader?: SectionHeader | null;
   howHeader?: SectionHeader | null;
   featuresHeader?: SectionHeader | null;
+  demoHeader?: SectionHeader | null;
   audiencesHeader?: SectionHeader | null;
   benefitsHeader?: SectionHeader | null;
   platformsHeader?: SectionHeader | null;
@@ -66,6 +67,12 @@ export type ProblemSolution = Ordered & {
   icon?: string | null;
 };
 export type Feature = Ordered & { title: string; description?: string | null; icon?: string | null };
+export type DemoItem = Ordered & {
+  key: "live-map" | "alerts" | "route-history" | "customer-link";
+  title: string;
+  description: string;
+  alt: string;
+};
 export type Audience = Ordered & { role: string; title: string; description?: string | null; icon?: string | null };
 export type Platform = Ordered & {
   name: string;
@@ -117,6 +124,7 @@ export type LandingContent = {
   values: Feature[];
   steps: Feature[];
   features: Feature[];
+  demo: DemoItem[];
   audiences: Audience[];
   benefits: Feature[];
   platforms: Platform[];
