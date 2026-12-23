@@ -70,9 +70,8 @@ const secondaryUrl = appLink(hero?.secondaryCta?.url || apk);
 
 <style>
   .hero {
-    background:
-      radial-gradient(1000px 600px at 85% 60%, rgba(61, 99, 255, 0.35), transparent 60%),
-      var(--color-bg-inverse);
+    position: relative;
+    background: var(--color-bg-inverse);
     color: var(--color-text-on-inverse);
     overflow: hidden;
   }
@@ -86,6 +85,8 @@ const secondaryUrl = appLink(hero?.secondaryCta?.url || apk);
     padding-bottom: 48px;
   }
   .hero__copy {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 28px;
     justify-items: start;
@@ -140,7 +141,7 @@ const secondaryUrl = appLink(hero?.secondaryCta?.url || apk);
       grid-template-columns: minmax(0, 1fr);
       min-height: 0;
       padding-top: 64px;
-      padding-bottom: 72px;
+      padding-bottom: 0;
     }
   }
   @media (max-width: 719px) {

@@ -1,321 +1,306 @@
 ---
-// Decorative product picture of the Figma hero (laptop with the operator map and a phone with the
-// customer view). It is an illustration, not content: it is hidden from screen readers and its
-// sample data (plates, times) is not editable in the CMS. An editor can replace it with hero.image.
+import { Image } from "astro:assets";
+import heroMap from "../assets/hero-map.png";
 import Icon from "./Icon.astro";
 
-const rows = [
-  { plate: "PBA-1234", status: "On trip · 62 km/h", color: "#16a34a" },
-  { plate: "GYE-5521", status: "SOS · attend now", color: "#dc2626", active: true },
-  { plate: "PIC-0871", status: "Over speed · 94 km/h", color: "#f59e0b" },
-  { plate: "MAN-3320", status: "Parked", color: "#16a34a" },
-  { plate: "LOJ-1102", status: "No signal · 2 min", color: "#64748b" },
-];
+// Example trips on real streets. The coordinates are pixels of the map (1200 x 1000).
+const trip = "M352 933L435 473Q440 445 444 417L487 148Q491 120 518 125L849 189Q876 194 871 222L855 311Q850 339 846 367L838 432";
+const secondTrip = "M186 721L190 698Q195 675 203 648L296 336Q304 309 311 282L311 281Q318 254 324 227L350 99";
+const plannedRoute = "M802 666L888 609L975 494L1003 412";
+const detour = "M802 666L876 617Q888 609 894 622L896 624Q902 637 900 651L898 664Q896 678 908 686L929 699Q941 707 939 718L937 729";
 ---
 
-<div class="visual" aria-hidden="true">
-  <div class="laptop">
-    <div class="screen">
-      <div class="bar">
-        <span class="bar__mark"></span><b>FleetPulse</b>
-        <span>Map</span><span>Trips</span><span>Alerts</span><span>History</span>
-        <span class="live">Live</span>
-      </div>
-      <div class="body">
-        <div class="list">
-          <small>Vehicles · 15</small>
-          {
-            rows.map((r) => (
-              <div class:list={["row", { "row--active": r.active }]}>
-                <i style={`background:${r.color}`} />
-                <div>
-                  <b>{r.plate}</b>
-                  <small>{r.status}</small>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-        <svg class="map" viewBox="0 0 350 280" preserveAspectRatio="xMidYMid slice">
-          <path d="M-10 70 C80 40 200 100 360 60" stroke="#1a2c5c" stroke-width="14" fill="none"></path>
-          <path d="M-10 190 C100 170 220 220 360 180" stroke="#1a2c5c" stroke-width="12" fill="none"></path>
-          <path d="M90 -10 L80 290" stroke="#1a2c5c" stroke-width="10" fill="none"></path>
-          <path d="M255 -10 L262 290" stroke="#1a2c5c" stroke-width="8" fill="none"></path>
-          <path d="M40 235 C120 230 150 140 228 120" stroke="#3d63ff" stroke-width="3" fill="none"></path>
-          <path d="M228 120 C260 100 280 70 305 52" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="4 6" fill="none"></path>
-          <circle cx="40" cy="235" r="5" fill="#0b1530" stroke="#bfd0ff" stroke-width="2"></circle>
-          <circle cx="228" cy="120" r="20" fill="rgba(34,211,238,.25)"></circle>
-          <circle cx="228" cy="120" r="11" fill="#22d3ee"></circle>
-          <circle cx="90" cy="60" r="20" fill="rgba(220,38,38,.25)"></circle>
-          <circle cx="90" cy="60" r="11" fill="#dc2626"></circle>
-          <circle cx="290" cy="200" r="11" fill="#16a34a"></circle>
-          <circle cx="130" cy="250" r="11" fill="#16a34a"></circle>
-          <path d="M305 40 a10 10 0 0 1 10 10 c0 8 -10 17 -10 17 s-10 -9 -10 -17 a10 10 0 0 1 10 -10z" fill="#3d63ff"></path>
-        </svg>
-      </div>
-    </div>
-    <div class="base"></div>
+<div class="visual">
+  <div class="map">
+    <Image
+      src={heroMap}
+      alt="Street map of Quito around La Carolina park"
+      widths={[600, 900, 1200, 1800]}
+      sizes="(max-width: 1023px) max(100vw, 624px), 1000px"
+      priority
+    />
+    <svg viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <symbol id="truck" viewBox="-36 -36 72 72">
+        <rect class="cargo" x="-34" y="-12" width="42" height="24" rx="4"></rect>
+        <path class="lines" d="M-24 -8V8M-14 -8V8M-4 -8V8"></path>
+        <rect class="cab" x="10" y="-11" width="23" height="22" rx="7"></rect>
+        <path class="glass" d="M19 -7L25 -8Q28 0 25 8L19 7Q21 0 19 -7Z"></path>
+        <path class="lights" d="M31 -7V-4M31 4V7"></path>
+      </symbol>
+      <path class="route" d={trip}></path>
+      <path class="route route--done" d={trip} pathLength="1"></path>
+      <circle class="stop" cx="352" cy="933" r="9"></circle>
+      <circle class="stop" cx="838" cy="432" r="9"></circle>
+      <path class="route" d={plannedRoute}></path>
+      <path class="route route--detour" d={detour} pathLength="1"></path>
+
+      <g class="truck truck--second" style={`offset-path: path("${secondTrip}")`}>
+        <use href="#truck" x="-36" y="-36" width="72" height="72"></use>
+      </g>
+      <g class="truck truck--first" style={`offset-path: path("${trip}")`}>
+        <circle class="pulse" r="34"></circle>
+        <use href="#truck" x="-36" y="-36" width="72" height="72"></use>
+      </g>
+      <g class="truck truck--alert" style={`offset-path: path("${detour}")`}>
+        <circle class="pulse" r="34"></circle>
+        <use href="#truck" x="-36" y="-36" width="72" height="72"></use>
+      </g>
+    </svg>
   </div>
 
-  <div class="phone">
-    <div class="phone__screen">
-      <div class="notch"></div>
-      <b>Your shipment</b>
-      <small>Truck PBA-1234 · Quito → Guayaquil</small>
-      <svg class="mini" viewBox="0 0 136 128">
-        <rect width="136" height="128" rx="10" fill="#eef3ff"></rect>
-        <path d="M12 100 C40 95 50 60 80 55 S110 30 120 22" stroke="#3d63ff" stroke-width="3" fill="none"></path>
-        <circle cx="80" cy="55" r="6" fill="#3d63ff" stroke="#fff" stroke-width="2"></circle>
-        <circle cx="12" cy="100" r="4" fill="#fff" stroke="#3d63ff" stroke-width="2"></circle>
-      </svg>
-      <div class="eta"><small>Estimated arrival</small><b>14:20</b><em>48 km left</em></div>
-      <div class="progress"><span></span></div>
-      <span class="status">On the way</span>
+  <div class="cards" aria-hidden="true">
+    <div class="card-map">
+      <span class="tile"><svg width="36" height="36"><use href="#truck"></use></svg></span>
+      <div>
+        <b>Truck 01</b>
+        <small>On trip · 42 km/h</small>
+      </div>
+      <span class="live">Live</span>
+    </div>
+    <div class="card-map card-map--alert">
+      <span class="tile"><Icon name="alert" /></span>
+      <div>
+        <b>Off route alert</b>
+        <small>Truck 02 left its route</small>
+      </div>
     </div>
   </div>
 
-  <div class="toast">
-    <span class="toast__icon"><Icon name="alert" /></span>
-    <div><b>SOS · Truck GYE-5521</b><small>Attend now →</small></div>
-  </div>
-
-  <div class="chip">
-    <i></i>
-    <div><b>14 / 15</b><small>trucks online now</small></div>
-  </div>
+  <p class="credit">
+    <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+  </p>
 </div>
 
 <style>
   .visual {
-    position: relative;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(62%, 1000px);
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+  .map > img,
+  .map > svg {
+    position: absolute;
     width: 100%;
-    max-width: 620px;
-    aspect-ratio: 620 / 520;
-    justify-self: end;
-    font-family: var(--font-body);
-    color: #fff;
+    height: 100%;
+    object-fit: cover;
+  }
+  :root[data-theme="dark"] .map > img {
+    filter: brightness(0.75);
+  }
+
+  .route {
+    fill: none;
+    stroke: var(--color-text-on-inverse-muted);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 1 13;
+  }
+  .route--done,
+  .route--detour {
+    stroke-width: 9;
+  }
+  .route--done {
+    stroke: var(--color-accent-live);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.4;
+  }
+  .route--detour {
+    stroke: var(--color-status-danger);
+    stroke-dasharray: 1;
+  }
+  .stop {
+    fill: var(--color-bg-inverse);
+    stroke: var(--color-text-on-inverse);
+    stroke-width: 5;
+  }
+
+  .cargo {
+    fill: var(--color-text-on-brand);
+  }
+  .lines,
+  .lights {
+    stroke: var(--color-text-on-inverse-muted);
+    stroke-width: 1.5;
+  }
+  .cab {
+    fill: currentColor;
+    stroke: var(--color-text-on-brand);
+    stroke-width: 2;
+  }
+  .glass {
+    fill: var(--color-bg-inverse);
+  }
+  .lights {
+    stroke: var(--color-text-on-brand);
+    stroke-width: 3;
+  }
+  .truck {
+    color: var(--color-accent-live);
+    offset-rotate: auto;
+    offset-distance: 60%;
+  }
+  .truck--second {
+    color: var(--color-border-brand);
+  }
+  .truck--alert {
+    color: var(--color-status-danger);
+    offset-distance: 100%;
+  }
+  .pulse {
+    fill: currentColor;
+    opacity: 0.3;
+  }
+
+  .cards {
+    position: absolute;
+    right: 32px;
+    bottom: 56px;
+    display: flex;
+    gap: 16px;
+  }
+  .card-map {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--color-bg-inverse) 85%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+    font-size: 15px;
+    line-height: 20px;
   }
   small {
     display: block;
-    font-size: 10px;
-    line-height: 13px;
+    font-size: 13px;
+    line-height: 18px;
     color: var(--color-text-on-inverse-muted);
   }
-  .laptop {
-    position: absolute;
-    left: 3%;
-    top: 8%;
-    width: 84%;
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-button);
+    background: var(--color-accent-live);
+    color: var(--color-text-on-brand);
   }
-  .screen {
-    border-radius: 14px;
-    border: 10px solid #1a2c5c;
-    background: #0b1530;
-    overflow: hidden;
-    aspect-ratio: 500 / 310;
-    display: flex;
-    flex-direction: column;
-  }
-  .bar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    height: 30px;
-    padding: 0 10px;
-    font-size: 10px;
-    background: #111f44;
-    color: var(--color-text-on-inverse-muted);
-  }
-  .bar b {
-    color: #fff;
-    margin-right: 30px;
-  }
-  .bar__mark {
-    width: 14px;
-    height: 14px;
-    border-radius: 4px;
-    background: var(--color-brand-primary);
+  .card-map--alert .tile {
+    background: var(--color-status-danger);
   }
   .live {
-    margin-left: auto;
-    padding: 1px 12px;
-    border-radius: 999px;
-    background: var(--color-brand-primary);
-    color: #fff;
-  }
-  .body {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 30% 1fr;
-    min-height: 0;
-  }
-  .list {
-    padding: 8px;
-    display: grid;
-    gap: 6px;
-    align-content: start;
-    border-right: 1px solid #1a2c5c;
-    overflow: hidden;
-  }
-  .row {
-    display: flex;
-    gap: 6px;
-    align-items: flex-start;
-    padding: 5px 6px;
-    border-radius: 6px;
-    background: #111f44;
-    font-size: 10px;
-    line-height: 13px;
-  }
-  .row--active {
-    outline: 1px solid #dc2626;
-  }
-  .row i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    margin-top: 3px;
-    flex: none;
-  }
-  .map {
-    width: 100%;
-    height: 100%;
-  }
-  .base {
-    height: 18px;
-    margin: 0 -4%;
-    border-radius: 0 0 14px 14px;
-    background: linear-gradient(#1a2c5c, #111f44);
-  }
-  .phone {
-    position: absolute;
-    right: 2%;
-    top: 29%;
-    width: 28%;
-    aspect-ratio: 176 / 356;
-    border-radius: 26px;
-    background: #111f44;
-    padding: 7px;
-    box-shadow: var(--shadow-raised);
-  }
-  .phone__screen {
-    height: 100%;
-    border-radius: 20px;
-    background: #fff;
-    color: var(--color-text-primary);
-    padding: 8px 10px;
-    display: grid;
-    gap: 6px;
-    align-content: start;
-    font-size: 12px;
-  }
-  .phone__screen small {
-    color: var(--color-text-muted);
-    font-size: 8px;
-  }
-  .notch {
-    width: 40px;
-    height: 8px;
-    border-radius: 6px;
-    background: #0b1530;
-    margin: 0 auto 4px;
-  }
-  .mini {
-    width: 100%;
-  }
-  .eta {
-    border: 1px solid var(--color-border-default);
-    border-radius: 8px;
-    padding: 6px 8px;
-  }
-  .eta b {
-    font-size: 18px;
-    line-height: 22px;
-  }
-  .eta em {
-    font-style: normal;
-    font-size: 8px;
-    color: var(--color-text-brand);
-    margin-left: 8px;
-  }
-  .progress {
-    height: 5px;
-    border-radius: 4px;
-    background: var(--color-border-default);
-  }
-  .progress span {
-    display: block;
-    width: 70%;
-    height: 100%;
-    border-radius: 4px;
-    background: var(--color-brand-primary);
-  }
-  .status {
-    justify-self: start;
-    font-size: 8px;
-    padding: 1px 8px;
-    border-radius: 999px;
-    background: #dcfce7;
-    color: var(--color-status-success);
-  }
-  .toast {
-    position: absolute;
-    right: 7%;
-    top: -2%;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #fff;
-    color: var(--color-text-primary);
-    box-shadow: var(--shadow-raised);
+    margin-left: 12px;
     font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent-live);
   }
-  .toast small {
-    color: var(--color-text-brand);
-    font-size: 11px;
-  }
-  .toast__icon {
-    display: inline-flex;
-    padding: 8px;
-    border-radius: 8px;
-    background: var(--color-status-danger-bg);
-    color: var(--color-status-danger);
-  }
-  .chip {
+  .credit {
     position: absolute;
-    left: 0;
-    top: 81%;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 10px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--color-border-inverse);
-    background: var(--color-bg-inverse-raised);
+    right: 32px;
+    bottom: 16px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-text-on-inverse-muted);
   }
-  .chip i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--color-accent-live);
-    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
-  }
-  .chip b {
-    font-size: 18px;
-  }
+
   @media (max-width: 1023px) {
     .visual {
-      justify-self: center;
+      position: relative;
+      width: auto;
+      height: 640px;
+      margin: 0 -24px;
+    }
+    .map {
+      mask-image: linear-gradient(transparent, #000 20%);
     }
   }
-  /* Phones: the same picture, scaled down under the buttons (Figma "Landing – Mobile 390"). */
   @media (max-width: 719px) {
-    .visual {
-      width: 620px;
-      max-width: none;
-      zoom: 0.55;
+    .map {
+      bottom: 180px;
+      mask-image: linear-gradient(transparent, #000 20%, #000 85%, transparent);
+    }
+    .truck {
+      transform: scale(1.4);
+    }
+    .cards {
+      inset: auto 24px 48px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .live {
+      margin-left: auto;
+    }
+    .credit {
+      right: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .truck--first {
+      animation: drive 18s linear infinite;
+    }
+    .route--done {
+      animation: trace 18s linear infinite;
+    }
+    .truck--second {
+      animation: drive 14s -5s linear infinite;
+    }
+    .truck--alert {
+      animation: drive 6s linear infinite;
+    }
+    .route--detour {
+      animation: trace 6s linear infinite;
+    }
+    .pulse {
+      animation: pulse 2s ease-out infinite;
+    }
+    .card-map--alert {
+      animation: appear 0.5s 1.2s ease-out backwards;
+    }
+  }
+  @keyframes drive {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    5%,
+    95% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(0.8);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
     }
   }
 </style>
