@@ -78,7 +78,9 @@ export type Platform = Ordered & {
 export type Plan = Ordered & {
   name: string;
   slug: string;
-  pricePerVehicle: number | string;
+  pricePerVehicle: number;
+  gpsPricePerVehicle: number;
+  maxVehicles: number;
   currency?: string | null;
   features: TextItem[];
   highlighted?: boolean | null;
