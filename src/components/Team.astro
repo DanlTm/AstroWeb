@@ -1,0 +1,30 @@
+---
+import type { SectionHeader as Header, TeamMember } from "../lib/types";
+import SectionHeader from "./SectionHeader.astro";
+import TeamCard from "./TeamCard.astro";
+
+interface Props {
+  header?: Header | null;
+  items: TeamMember[];
+}
+const { header, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <SectionHeader header={header} id="team-title" />
+        <div class="grid-3">
+          {items.map((member) => (
+            <TeamCard
+              name={member.name}
+              responsibility={member.responsibility}
+              initials={member.initials}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
