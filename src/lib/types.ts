@@ -50,7 +50,6 @@ export type LandingPage = {
   finalCtaTitle?: string | null;
   finalCtaText?: string | null;
   finalCtaPrimary?: Link | null;
-  finalCtaSecondary?: Link | null;
 };
 
 type Ordered = { order?: number | null };

@@ -98,8 +98,7 @@ export const landingContent: LandingContent = {
     faqHeader: { eyebrow: "FAQ", title: "Frequently asked questions" },
     finalCtaTitle: "Ready to see your fleet live?",
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
-    finalCtaPrimary: { label: "Choose a plan", url: "#plans" },
-    finalCtaSecondary: { label: "Download the Android app", url: DOWNLOAD_URL },
+    finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
   },
   problems: [
     {
