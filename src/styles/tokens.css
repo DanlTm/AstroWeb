@@ -21,6 +21,8 @@
   --color-bg-inverse: #1f2b3d;
   --color-bg-inverse-raised: #2a374b;
   --color-surface-card: #1e2c43;
+  --color-after-bg: #2c4a72;
+  --color-after-text: #cfdcf0;
 
   /* Borders */
   --color-border-default: #30415d;
@@ -69,6 +71,8 @@
   --color-bg-inverse: #dbe8fb;
   --color-bg-inverse-raised: #f6f8fc;
   --color-surface-card: #ffffff;
+  --color-after-bg: #cfe0fb;
+  --color-after-text: #35435a;
 
   --color-border-default: #d5deec;
   --color-border-strong: #7486a5;
