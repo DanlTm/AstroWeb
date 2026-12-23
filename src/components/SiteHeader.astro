@@ -79,11 +79,11 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   }
   /* Only with the clear glass: in Firefox and Safari the bar is solid */
   :global(.lens) .header__edge {
-    animation: appear linear both;
+    animation: dissolve linear both;
     animation-timeline: scroll();
     animation-range: 100px 420px;
   }
-  @keyframes appear {
+  @keyframes dissolve {
     to {
       opacity: 0.86;
     }
