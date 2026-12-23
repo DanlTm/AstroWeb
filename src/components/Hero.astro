@@ -2,6 +2,7 @@
 import { appLink } from "../lib/format";
 import type { Hero } from "../lib/types";
 import HeroVisual from "./HeroVisual.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   hero: Hero | null;
@@ -33,14 +34,19 @@ const { hero } = Astro.props;
         {
           hero?.secondaryCta && (
             <a class="btn" href={appLink(hero.secondaryCta.url)}>
-              <span>
-                {hero.secondaryCta.label}
-                <small>{hero.trustItems.map((t) => t.text).join(" · ")}</small>
-              </span>
+              {hero.secondaryCta.label}
             </a>
           )
         }
       </div>
+      {
+        hero?.ctaNote && (
+          <p class="cta-note">
+            <Icon name="check" size={18} />
+            {hero.ctaNote}
+          </p>
+        )
+      }
     </div>
     <HeroVisual />
   </div>
@@ -99,13 +105,6 @@ const { hero } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-  }
-  small {
-    display: block;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 18px;
-    color: var(--color-text-on-inverse-muted);
   }
   @media (max-width: 1199px) {
     .hero__inner {

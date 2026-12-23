@@ -10,10 +10,11 @@ import SectionHeader from "./SectionHeader.astro";
 interface Props {
   header?: Header | null;
   plans: Plan[];
+  note?: string | null;
   gpsTitle?: string | null;
   gpsOptions: GpsOption[];
 }
-const { header, plans, gpsTitle, gpsOptions } = Astro.props;
+const { header, plans, note, gpsTitle, gpsOptions } = Astro.props;
 const gpsIcon = (o: GpsOption) => (o.billing === "free" ? "smartphone" : o.billing === "once" ? "shield" : "route");
 const gpsDevicePrice = Number(gpsOptions.find((o) => o.billing === "once")?.price ?? 0);
 const planItems = (p: Plan) => [
@@ -49,13 +50,19 @@ const planItems = (p: Plan) => [
                 ))}
               </ul>
               {p.ctaLabel && (
-                <a class:list={["btn", p.highlighted && "btn--primary"]} href={planUrl()}>
+                <a class="btn btn--primary" href={planUrl()}>
                   {p.ctaLabel}
                 </a>
               )}
             </article>
           ))}
         </div>
+        {note && (
+          <p class="cta-note">
+            <Icon name="check" size={18} />
+            {note}
+          </p>
+        )}
 
         {gpsOptions.length > 0 && (
           <div class="gps">
@@ -130,6 +137,10 @@ const planItems = (p: Plan) => [
     align-content: start;
     padding-top: 24px;
     border-top: 1px solid var(--color-border-default);
+  }
+  .cta-note {
+    justify-content: center;
+    margin-top: 24px;
   }
   .gps {
     margin-top: 72px;

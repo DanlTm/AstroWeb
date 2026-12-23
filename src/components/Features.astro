@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import type { Feature, SectionHeader as Header } from "../lib/types";
+import FeatureVisual from "./FeatureVisual.astro";
 import Icon from "./Icon.astro";
 import SectionHeader from "./SectionHeader.astro";
 
@@ -17,15 +17,24 @@ const { header, items } = Astro.props;
       <div class="container">
         <SectionHeader header={header} id="features-title" />
         <div class="features">
-          {items.map((f) => (
-            <article class="card card--stack card--grow" tabindex="0">
-              {f.image && <Image class="card__image" src={f.image} alt="" widths={[800, 1600]} sizes="800px" />}
-              <span class="icon-tile">
-                <Icon name={f.icon} />
-              </span>
-              <h3>{f.title}</h3>
-              {f.description && <p>{f.description}</p>}
-            </article>
+          {[items.slice(0, 3), items.slice(3)].map((row) => (
+            <div class="features__row">
+              {row.map((f) => (
+                <article class="card feature" tabindex="0">
+                  <FeatureVisual name={f.icon} />
+                  <div class="feature__text">
+                    <span class="icon-tile">
+                      <Icon name={f.icon} size={24} />
+                    </span>
+                    <h3>
+                      <Icon name={f.icon} size={24} />
+                      {f.title}
+                    </h3>
+                    {f.description && <p>{f.description}</p>}
+                  </div>
+                </article>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -39,24 +48,121 @@ const { header, items } = Astro.props;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 24px;
   }
-  .card {
+  .features__row {
+    display: contents;
+  }
+  .feature {
     grid-column: span 2;
+    padding: 0;
+    color: var(--color-text-secondary);
+    overflow: hidden;
   }
-  .card:nth-child(-n + 2) {
-    grid-column: span 3;
+  .features__row:first-child .feature:first-child {
+    grid-column: span 4;
   }
+  .feature__text {
+    padding: 24px 28px 28px;
+  }
+  .icon-tile {
+    display: none;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  h3 > :global(svg) {
+    flex: none;
+    color: var(--color-text-brand);
+  }
+
+  /* With a pointer: five equal cards in two rows. The active one opens to the side and shows its example,
+     and its row makes room. The height and the text never change, so nothing jumps. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .features {
+      display: block;
+      container-type: inline-size;
+    }
+    .features__row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+    .features__row + .features__row {
+      margin-top: 24px;
+    }
+    .feature {
+      /* Width of a card: closed, making room and open */
+      --closed: calc((100cqw - 48px) / 3);
+      --small: calc((100cqw - 48px) / 4.6);
+      --open: calc(var(--small) * 2.6);
+      flex: 0 1 var(--closed);
+      min-width: 0;
+      height: 280px;
+      background:
+        radial-gradient(60% 90% at 100% 0, var(--color-brand-primary-soft), transparent),
+        var(--color-surface-card);
+      overflow: visible;
+    }
+    .feature:is(:hover, :focus-visible) {
+      flex: 0 0 var(--open);
+      transform: none;
+    }
+    /* The space between two cards belongs to them, so the row does not close on the way */
+    .feature::before {
+      content: "";
+      position: absolute;
+      inset: 0 -13px;
+      z-index: -1;
+    }
+    .feature > :global(.visual) {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: calc(var(--open) - var(--small));
+      max-width: calc(100% - var(--small));
+      height: auto;
+      border: 0;
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      opacity: 0;
+    }
+    .feature:is(:hover, :focus-visible) > :global(.visual) {
+      opacity: 1;
+    }
+    .feature__text {
+      width: var(--small);
+      padding: 24px 16px 0 24px;
+    }
+    .icon-tile {
+      display: inline-flex;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    h3 > :global(svg) {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .feature {
+      transition: flex 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .feature > :global(.visual) {
+      transition: opacity 0.3s ease;
+    }
+  }
+
   @media (max-width: 1023px) {
-    .card,
-    .card:nth-child(-n + 2) {
+    .feature {
       grid-column: span 3;
     }
-    .card:first-child {
+    .features__row:first-child .feature:first-child {
       grid-column: 1 / -1;
     }
   }
   @media (max-width: 719px) {
-    .card,
-    .card:nth-child(-n + 2) {
+    .feature {
       grid-column: 1 / -1;
     }
   }

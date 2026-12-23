@@ -1,8 +1,3 @@
-import aiAssistant from "../assets/features/ai-assistant.png";
-import customerLink from "../assets/features/customer-link.png";
-import liveMap from "../assets/features/live-map.png";
-import routeHistory from "../assets/features/route-history.png";
-import smartAlerts from "../assets/features/smart-alerts.png";
 import gpsPhoto from "../assets/plans/gps.jpg";
 import phonePhoto from "../assets/plans/phone.jpg";
 // All the texts of the landing. In FleetPulse, loadLandingContent() returns this same shape from the CMS.
@@ -69,11 +64,7 @@ export const landingContent: LandingContent = {
     subtitle: "FleetPulse shows your whole fleet on one live map, warns you when something goes wrong and lets your customers follow their shipment with a simple link.",
     primaryCta: { label: "Choose a plan", url: "#plans" },
     secondaryCta: { label: "Get FleetPulse", url: "#platforms" },
-    trustItems: [
-      { text: "Web" },
-      { text: "Desktop" },
-      { text: "Android" },
-    ],
+    ctaNote: "Your customers follow the trip without an account.",
   },
   page: {
     seo: {
@@ -115,11 +106,11 @@ export const landingContent: LandingContent = {
       title: "One price per vehicle, every month",
       subtitle: "Pay by card. Change or cancel your plan at any time. Prices in US dollars, plus IVA.",
     },
+    plansNote: "The phone works in every plan. You do not need to buy a GPS.",
     gpsOptionsTitle: "How will we track your vehicle?",
     faqHeader: { eyebrow: "FAQ", title: "Frequently asked questions" },
     finalCtaTitle: "Ready to see your fleet live?",
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
-    finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
   },
   about: [
     {
@@ -188,31 +179,26 @@ export const landingContent: LandingContent = {
       icon: "map",
       title: "Live map",
       description: "See every vehicle with its speed, ignition, battery and last report.",
-      image: liveMap,
     },
     {
       icon: "history",
       title: "Trips and route history",
       description: "Plan trips and review the routes of the last 7, 30 or 90 days.",
-      image: routeHistory,
     },
     {
       icon: "bell",
       title: "Smart alerts",
       description: "SOS, off route, over speed, low battery, engine on and no signal.",
-      image: smartAlerts,
     },
     {
       icon: "qr",
       title: "Customer link and QR",
       description: "Share a trip or a vehicle with a link or a QR code.",
-      image: customerLink,
     },
     {
       icon: "sparkles",
       title: "AI assistant",
       description: "Ask questions about your fleet and get a daily report.",
-      image: aiAssistant,
     },
   ],
   audiences: [
@@ -252,7 +238,7 @@ export const landingContent: LandingContent = {
       icon: "smartphone",
       name: "Android",
       description: "App for drivers, with location and SOS.",
-      linkLabel: "Download the APK",
+      linkLabel: "Download the Android app",
       linkUrl: DOWNLOAD_URL,
     },
   ],
@@ -265,7 +251,7 @@ export const landingContent: LandingContent = {
       maxVehicles: 3,
       currency: "USD",
       highlighted: false,
-      ctaLabel: "Choose plan",
+      ctaLabel: "Choose a plan",
       features: [
         { text: "Live map, alerts and SOS" },
         { text: "7 days of route history" },
@@ -281,7 +267,7 @@ export const landingContent: LandingContent = {
       currency: "USD",
       highlighted: true,
       badge: "Most popular",
-      ctaLabel: "Choose plan",
+      ctaLabel: "Choose a plan",
       features: [
         { text: "Account admin, vehicle owners and drivers" },
         { text: "Trips, saved routes and off route alert" },
@@ -297,7 +283,7 @@ export const landingContent: LandingContent = {
       maxVehicles: 100,
       currency: "USD",
       highlighted: false,
-      ctaLabel: "Choose plan",
+      ctaLabel: "Choose a plan",
       features: [
         { text: "Everything in Fleet" },
         { text: "90 days of route history" },
