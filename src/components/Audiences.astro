@@ -17,8 +17,8 @@ const { header, items } = Astro.props;
         <SectionHeader header={header} id="audiences-title" />
         <div class="grid-3">
           {items.map((a) => (
-            <article class="card audience" data-role={a.role}>
-              <span class="icon-tile icon-tile--solid">
+            <article class="card card--stack" data-role={a.role}>
+              <span class="icon-tile">
                 <Icon name={a.icon} />
               </span>
               <h3>{a.title}</h3>
@@ -30,20 +30,3 @@ const { header, items } = Astro.props;
     </section>
   )
 }
-
-<style>
-  .audience {
-    display: grid;
-    gap: 16px;
-    align-content: start;
-    padding: 32px;
-  }
-  h3 {
-    font-size: 24px;
-    line-height: 32px;
-    letter-spacing: -0.5px;
-  }
-  p {
-    color: var(--color-text-secondary);
-  }
-</style>
