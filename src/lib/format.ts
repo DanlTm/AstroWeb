@@ -35,9 +35,9 @@ export function signInUrl(site: Pick<SiteSetting, "signInUrl"> | null): string {
   return appLink(site?.signInUrl || "/app/");
 }
 
-/** Link of a "Choose plan" button: the sign-up page of the app with the chosen plan. */
-export function planUrl(slug: string): string {
-  return appLink(`/app/signup?plan=${encodeURIComponent(slug)}`);
+/** Link of a "Choose plan" button: the contact form, while the app is not online. */
+export function planUrl(): string {
+  return "/#contact";
 }
 
 /** Only http(s), mailto, relative and anchor links are kept; anything else (javascript:) becomes "#". */

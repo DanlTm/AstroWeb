@@ -49,7 +49,7 @@ const planItems = (p: Plan) => [
                 ))}
               </ul>
               {p.ctaLabel && (
-                <a class:list={["btn", p.highlighted && "btn--primary"]} href={planUrl(p.slug)}>
+                <a class:list={["btn", p.highlighted && "btn--primary"]} href={planUrl()}>
                   {p.ctaLabel}
                 </a>
               )}
