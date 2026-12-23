@@ -25,14 +25,14 @@ const { hero } = Astro.props;
       <div class="hero__ctas">
         {
           hero?.primaryCta && (
-            <a class="btn btn--primary" href={appLink(hero.primaryCta.url)}>
+            <a class="btn btn--primary glass" href={appLink(hero.primaryCta.url)}>
               {hero.primaryCta.label}
             </a>
           )
         }
         {
           hero?.secondaryCta && (
-            <a class="btn" href={appLink(hero.secondaryCta.url)}>
+            <a class="btn glass" href={appLink(hero.secondaryCta.url)}>
               <span>
                 {hero.secondaryCta.label}
                 <small>{hero.trustItems.map((t) => t.text).join(" · ")}</small>
@@ -58,8 +58,8 @@ const { hero } = Astro.props;
     grid-template-columns: minmax(0, 550px) minmax(0, 1fr);
     gap: 64px;
     align-items: center;
-    min-height: 728px;
-    padding-top: 48px;
+    min-height: 824px;
+    padding-top: 128px;
     padding-bottom: 48px;
   }
   .hero__copy {
@@ -111,7 +111,7 @@ const { hero } = Astro.props;
     .hero__inner {
       grid-template-columns: minmax(0, 1fr);
       min-height: 0;
-      padding-top: 64px;
+      padding-top: 144px;
       padding-bottom: 0;
     }
   }

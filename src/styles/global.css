@@ -151,6 +151,26 @@ img {
   transform: translateY(1px);
 }
 
+/* Liquid glass: light edge, reflection and blur. lib/glass.ts adds the refraction. */
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--color-bg-inverse);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 20px rgba(157, 188, 255, 0.12),
+    0 12px 32px rgba(5, 10, 20, 0.4);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass {
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 35% 70%, rgba(255, 255, 255, 0.12)),
+      color-mix(in srgb, var(--color-bg-inverse) var(--glass-tint, 35%), transparent);
+    backdrop-filter: blur(7px) saturate(190%) brightness(0.85);
+  }
+}
+
 .btn--primary {
   border-color: var(--color-text-brand);
   box-shadow: inset 0 0 0 1px var(--color-text-brand);

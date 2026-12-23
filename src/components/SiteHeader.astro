@@ -13,7 +13,7 @@ const links = site?.menuLinks ?? [];
 const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 ---
 
-<header class="header">
+<header class="header glass">
   <div class="container header__inner">
     <Logo name={site?.siteName} />
 
@@ -50,18 +50,21 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
 <style>
   .header {
     position: sticky;
-    top: 0;
+    top: 12px;
     z-index: 20;
-    background: color-mix(in srgb, var(--color-bg-inverse) 90%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-border-default);
+    width: min(100% - 24px, 1248px);
+    height: 80px;
+    --glass-tint: 60%;
+    /* The page starts behind the bar, so the glass has something to show */
+    margin: 12px auto -92px;
+    border-radius: 20px;
   }
   .header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    height: 96px;
+    height: 100%;
   }
   .header__nav {
     display: flex;
@@ -113,9 +116,6 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     }
     .header__mobile {
       display: block;
-    }
-    .header__inner {
-      height: 80px;
     }
   }
 </style>

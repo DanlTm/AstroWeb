@@ -34,5 +34,8 @@ const { title, description, site } = Astro.props;
       <slot />
     </main>
     <SiteFooter site={site} />
+    <script>
+      import "../lib/glass";
+    </script>
   </body>
 </html>

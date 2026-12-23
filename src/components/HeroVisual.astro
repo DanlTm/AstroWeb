@@ -49,7 +49,7 @@ const detour = "M802 666L876 617Q888 609 894 622L896 624Q902 637 900 651L898 664
   </div>
 
   <div class="cards" aria-hidden="true">
-    <div class="card-map">
+    <div class="card-map glass">
       <span class="tile"><svg width="36" height="36"><use href="#truck"></use></svg></span>
       <div>
         <b>Truck 01</b>
@@ -57,7 +57,7 @@ const detour = "M802 666L876 617Q888 609 894 622L896 624Q902 637 900 651L898 664
       </div>
       <span class="live">Live</span>
     </div>
-    <div class="card-map card-map--alert">
+    <div class="card-map card-map--alert glass">
       <span class="tile"><Icon name="alert" /></span>
       <div>
         <b>Off route alert</b>
@@ -166,11 +166,7 @@ const detour = "M802 666L876 617Q888 609 894 622L896 624Q902 637 900 651L898 664
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    border: 1px solid var(--color-border-inverse);
     border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--color-bg-inverse) 85%, transparent);
-    backdrop-filter: blur(10px);
-    box-shadow: var(--shadow-card);
     font-size: 16px;
     line-height: 20px;
   }
