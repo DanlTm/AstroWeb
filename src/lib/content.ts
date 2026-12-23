@@ -12,6 +12,7 @@ export const landingContent: LandingContent = {
     menuLinks: [
       { label: "About", url: "#about" },
       { label: "Features", url: "#features" },
+      { label: "Demo", url: "#demo" },
       { label: "Plans", url: "#plans" },
       { label: "Team", url: "#team" },
       { label: "Contact", url: "#contact" },
@@ -95,6 +96,11 @@ export const landingContent: LandingContent = {
       eyebrow: "Features",
       title: "Everything your fleet needs, in one place",
       subtitle: "Built for logistics teams that move freight every day.",
+    },
+    demoHeader: {
+      eyebrow: "Demo",
+      title: "See FleetPulse in action",
+      subtitle: "Real screens of the FleetPulse web app with demo vehicles.",
     },
     audiencesHeader: {
       eyebrow: "Who it is for",
@@ -237,6 +243,32 @@ export const landingContent: LandingContent = {
       icon: "sparkles",
       title: "AI assistant",
       description: "Ask questions about your fleet and get a daily report.",
+    },
+  ],
+  demo: [
+    {
+      key: "live-map",
+      title: "Live map",
+      description: "Every vehicle on one map, with its state and speed.",
+      alt: "FleetPulse web app live map showing demo vehicles with their state and speed",
+    },
+    {
+      key: "alerts",
+      title: "Alerts",
+      description: "Speeding, off route and low battery alerts in one list.",
+      alt: "FleetPulse web app alerts view listing speeding, off route and low battery alerts",
+    },
+    {
+      key: "route-history",
+      title: "Route history",
+      description: "The route of a vehicle on a chosen day.",
+      alt: "FleetPulse web app route history showing the path of a vehicle on a chosen day",
+    },
+    {
+      key: "customer-link",
+      title: "Customer link",
+      description: "A customer follows the vehicle with a link, without an account.",
+      alt: "FleetPulse customer tracking link view showing a vehicle without an account",
     },
   ],
   audiences: [
