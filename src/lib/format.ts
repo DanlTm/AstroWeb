@@ -35,10 +35,6 @@ export function signInUrl(site: Pick<SiteSetting, "signInUrl"> | null): string {
   return appLink(site?.signInUrl || "/app/");
 }
 
-export function apkUrl(site: Pick<SiteSetting, "androidDownloadUrl"> | null): string {
-  return safeUrl(site?.androidDownloadUrl || "");
-}
-
 /** Link of a "Choose plan" button: the sign-up page of the app with the chosen plan. */
 export function planUrl(slug: string): string {
   return appLink(`/app/signup?plan=${encodeURIComponent(slug)}`);

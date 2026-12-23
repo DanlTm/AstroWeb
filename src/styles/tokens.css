@@ -1,45 +1,47 @@
 :root {
+  color-scheme: dark;
+
   /* Brand */
-  --color-brand-primary: #3b62ad;
-  --color-brand-primary-soft: #ecf1f9;
+  --color-brand-primary: #2f66e0;
+  --color-brand-primary-soft: #223a68;
 
   /* Text */
-  --color-text-brand: #3b62ad;
-  --color-text-primary: #1e2633;
-  --color-text-secondary: #4a5464;
-  --color-text-muted: #626d7c;
+  --color-text-brand: #9dbcff;
+  --color-text-primary: #f3f5f8;
+  --color-text-secondary: #b9c5d8;
+  --color-text-muted: #9dabc2;
   --color-text-on-brand: #ffffff;
   --color-text-on-inverse: #f3f5f8;
   --color-text-on-inverse-muted: #b4bfcf;
 
   /* Backgrounds and surfaces */
-  --color-bg-page: #f7f8fa;
-  --color-bg-subtle: #f0f3f7;
+  --color-bg-page: #162133;
+  --color-bg-subtle: #101826;
   --color-bg-inverse: #1f2b3d;
   --color-bg-inverse-raised: #2a374b;
-  --color-surface-card: #ffffff;
+  --color-surface-card: #1e2c43;
 
   /* Borders */
-  --color-border-default: #e2e6ec;
-  --color-border-strong: #cbd5e1;
+  --color-border-default: #30415d;
+  --color-border-strong: #63779a;
   --color-border-brand: #6a8bc8;
   --color-border-inverse: #36445a;
 
   /* Status */
-  --color-accent-live: #3aa6a3;
-  --color-status-success: #3c9468;
-  --color-status-danger: #c65a54;
-  --color-status-danger-bg: #faedec;
+  --color-accent-live: #3fb0aa;
+  --color-status-success: #4fc2a8;
+  --color-status-danger: #e2665e;
+  --color-status-danger-bg: #432c3a;
 
   /* Shadows */
-  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-raised: 0 16px 40px rgba(29, 56, 196, 0.22);
+  --shadow-card: 0 12px 32px rgba(5, 10, 20, 0.28);
+  --shadow-raised: 0 16px 40px rgba(47, 102, 224, 0.35);
 
   /* Fonts */
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-body);
 
   /* Radius */
-  --radius-card: 12px;
-  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-button: 12px;
 }

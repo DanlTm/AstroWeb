@@ -12,9 +12,6 @@ export type SiteSetting = {
   menuLinks: Link[];
   signInLabel: string;
   signInUrl?: string | null;
-  ctaLabel: string;
-  ctaUrl: string;
-  androidDownloadUrl?: string | null;
   contactEyebrow?: string | null;
   contactTitle?: string | null;
   contactText?: string | null;
@@ -49,10 +46,10 @@ export type LandingPage = {
   platformsHeader?: SectionHeader | null;
   pricingHeader?: SectionHeader | null;
   gpsOptionsTitle?: string | null;
+  faqHeader?: SectionHeader | null;
   finalCtaTitle?: string | null;
   finalCtaText?: string | null;
   finalCtaPrimary?: Link | null;
-  finalCtaSecondary?: Link | null;
 };
 
 type Ordered = { order?: number | null };

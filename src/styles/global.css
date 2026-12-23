@@ -2,33 +2,6 @@
   --container: 1200px;
 }
 
-/* Dark mode */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-brand-primary: #56709b;
-  --color-brand-primary-soft: #263040;
-  --color-text-brand: #9fb0cc;
-  --color-text-primary: #d6dbe1;
-  --color-text-secondary: #a9b1bc;
-  --color-text-muted: #8a939f;
-  --color-text-on-inverse: #d6dbe1;
-  --color-text-on-inverse-muted: #959da8;
-  --color-bg-page: #1a1f26;
-  --color-bg-subtle: #1e242c;
-  --color-bg-inverse: #15191f;
-  --color-bg-inverse-raised: #20262f;
-  --color-surface-card: #232a33;
-  --color-border-default: #2f3640;
-  --color-border-strong: #3d4550;
-  --color-border-brand: #6e84a8;
-  --color-border-inverse: #2a3039;
-  --color-accent-live: #62a09d;
-  --color-status-success: #6c9e84;
-  --color-status-danger: #b87c78;
-  --color-status-danger-bg: #322424;
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
 *,
 *::before,
 *::after {
@@ -42,8 +15,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 26px;
+  font-size: 17px;
+  line-height: 28px;
   color: var(--color-text-primary);
   background: var(--color-bg-page);
   -webkit-font-smoothing: antialiased;
@@ -54,8 +27,26 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   margin: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  word-spacing: 0.06em;
+}
+
+h2 {
+  font-size: clamp(34px, 4.2vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -64,6 +55,11 @@ p {
 
 a {
   color: inherit;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 img {
@@ -79,7 +75,7 @@ img {
 }
 
 .section {
-  padding: 112px 0;
+  padding: 104px 0;
 }
 
 .section--subtle {
@@ -97,79 +93,91 @@ img {
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  padding: 24px;
+  padding: 32px;
+}
+
+.card--stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  color: var(--color-text-secondary);
+}
+
+.card h3 {
+  color: var(--color-text-primary);
+}
+
+.card--stack .icon-tile {
+  margin-bottom: 12px;
 }
 
 .icon-tile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-button);
   background: var(--color-brand-primary-soft);
-  color: var(--color-brand-primary);
+  color: var(--color-text-brand);
   flex: none;
-}
-
-.icon-tile--solid {
-  background: var(--color-brand-primary);
-  color: var(--color-text-on-brand);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 16px 24px;
+  min-height: 56px;
+  padding: 8px 28px;
+  border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-button);
-  font: 600 16px/24px var(--font-body);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 700 17px/22px var(--font-body);
+  text-align: center;
   text-decoration: none;
-  border: 1.5px solid transparent;
   cursor: pointer;
   transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.btn--sm {
-  padding: 10px 18px;
+.btn:hover {
+  border-color: var(--color-text-brand);
+  background: rgba(157, 188, 255, 0.1);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Liquid glass: light edge, reflection and blur. lib/glass.ts adds the refraction. */
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--color-bg-inverse);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 20px rgba(157, 188, 255, 0.12),
+    0 12px 32px rgba(5, 10, 20, 0.4);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass {
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 35% 70%, rgba(255, 255, 255, 0.12)),
+      color-mix(in srgb, var(--color-bg-inverse) var(--glass-tint, 35%), transparent);
+    backdrop-filter: blur(7px) saturate(190%) brightness(0.85);
+  }
 }
 
 .btn--primary {
-  background: var(--color-brand-primary);
-  color: var(--color-text-on-brand);
+  border-color: var(--color-text-brand);
+  box-shadow: inset 0 0 0 1px var(--color-text-brand);
 }
 
 .btn--primary:hover {
-  filter: brightness(0.9);
-}
-
-.btn--outline {
-  border-color: var(--color-brand-primary);
-  color: var(--color-text-brand);
-  background: transparent;
-}
-
-.btn--outline:hover {
-  background: var(--color-brand-primary-soft);
-}
-
-.btn--ghost-inverse {
-  border-color: rgba(255, 255, 255, 0.7);
-  color: var(--color-text-on-inverse);
-  background: transparent;
-}
-
-.btn--ghost-inverse:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btn--white {
-  background: #ffffff;
-  color: #3b62ad;
+  background: var(--color-brand-primary);
 }
 
 .btn:focus-visible,
@@ -188,8 +196,8 @@ summary:focus-visible {
   margin: 0;
   display: grid;
   gap: 12px;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--color-text-secondary);
 }
 
@@ -209,6 +217,10 @@ summary:focus-visible {
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .grid-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 719px) {
@@ -218,6 +230,10 @@ summary:focus-visible {
 
   .grid-3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 24px;
   }
 
   .btn {

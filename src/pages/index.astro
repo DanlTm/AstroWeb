@@ -10,14 +10,13 @@ import Pricing from "../components/Pricing.astro";
 import Problems from "../components/Problems.astro";
 import Layout from "../layouts/Layout.astro";
 import { landingContent } from "../lib/content";
-import { apkUrl } from "../lib/format";
 
 const c = landingContent;
 const title = c.page?.seo?.metaTitle || c.site?.siteName || "FleetPulse";
 ---
 
 <Layout title={title} description={c.page?.seo?.metaDescription} site={c.site}>
-  <Hero hero={c.hero} apk={apkUrl(c.site)} />
+  <Hero hero={c.hero} />
   <Problems header={c.page?.problemsHeader} items={c.problems} />
   <Features header={c.page?.featuresHeader} items={c.features} />
   <Audiences header={c.page?.audiencesHeader} items={c.audiences} />
@@ -28,7 +27,7 @@ const title = c.page?.seo?.metaTitle || c.site?.siteName || "FleetPulse";
     gpsTitle={c.page?.gpsOptionsTitle}
     gpsOptions={c.gpsOptions}
   />
-  <Faq items={c.faqs} />
+  <Faq header={c.page?.faqHeader} items={c.faqs} />
   <Contact site={c.site} />
   <Cta page={c.page} />
 </Layout>
