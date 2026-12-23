@@ -131,6 +131,7 @@ export const landingContent: LandingContent = {
     },
     finalCtaTitle: "Ready to see your fleet live?",
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
+    finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
   },
   about: [
     {

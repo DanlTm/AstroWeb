@@ -54,6 +54,7 @@ export type LandingPage = {
   teamHeader?: SectionHeader | null;
   finalCtaTitle?: string | null;
   finalCtaText?: string | null;
+  finalCtaPrimary?: Link | null;
 };
 
 type Ordered = { order?: number | null };
