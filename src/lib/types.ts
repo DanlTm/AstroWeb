@@ -90,6 +90,7 @@ export type GpsOption = Ordered & {
   price: number | string;
   billing: "free" | "once" | "monthly";
   description?: string | null;
+  image?: ImageMetadata | null;
   personalOnly?: boolean | null;
 };
 export type Faq = Ordered & { question: string; answer: string };

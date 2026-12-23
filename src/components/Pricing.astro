@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { formatGpsPrice, formatMoney, planUrl } from "../lib/format";
 import type { GpsOption, Plan, SectionHeader as Header } from "../lib/types";
 import Icon from "./Icon.astro";
@@ -53,7 +54,8 @@ const gpsIcon = (o: GpsOption) => (o.billing === "free" ? "smartphone" : o.billi
             {gpsTitle && <h3 class="gps__title">{gpsTitle}</h3>}
             <div class="gps__options">
               {gpsOptions.map((o) => (
-                <article class="card gps__option">
+                <article class="card card--stack card--grow gps__option" tabindex="0">
+                  {o.image && <Image class="card__image" src={o.image} alt="" widths={[800, 1600]} sizes="800px" />}
                   <span class="icon-tile">
                     <Icon name={gpsIcon(o)} />
                   </span>
@@ -118,22 +120,29 @@ const gpsIcon = (o: GpsOption) => (o.billing === "free" ? "smartphone" : o.billi
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: 24px;
   }
+  /* Icon and price on top, then the name and the text */
   .gps__option {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 16px;
-    align-content: start;
-    align-items: center;
+    grid-template-columns: auto 1fr;
   }
   h4,
   .gps__price {
     font: 700 21px/28px var(--font-display);
+    color: var(--color-text-primary);
   }
   .gps__price {
+    order: 1;
+    justify-self: end;
+    margin-top: 10px;
     color: var(--color-text-brand);
   }
+  h4,
   .gps__text {
+    order: 2;
     grid-column: 1 / -1;
-    color: var(--color-text-secondary);
+  }
+  @media (hover: hover) {
+    .gps__option:is(:hover, :focus-visible) .gps__price {
+      transform: translateY(-16px);
+    }
   }
 </style>
