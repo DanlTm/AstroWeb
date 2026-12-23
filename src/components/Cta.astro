@@ -1,0 +1,100 @@
+---
+import { appLink, isExternal } from "../lib/format";
+import type { LandingPage } from "../lib/types";
+import Icon from "./Icon.astro";
+
+interface Props {
+  page: LandingPage | null;
+}
+const { page } = Astro.props;
+const secondaryUrl = appLink(page?.finalCtaSecondary?.url ?? "");
+---
+
+{
+  page?.finalCtaTitle && (
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__copy">
+            <h2 id="cta-title">{page.finalCtaTitle}</h2>
+            {page.finalCtaText && <p>{page.finalCtaText}</p>}
+          </div>
+          <div class="cta__buttons">
+            {page.finalCtaPrimary && (
+              <a class="btn btn--white" href={appLink(page.finalCtaPrimary.url)}>
+                {page.finalCtaPrimary.label}
+                <Icon name="arrow-right" />
+              </a>
+            )}
+            {page.finalCtaSecondary && (
+              <a
+                class="btn btn--ghost-inverse"
+                href={secondaryUrl}
+                target={isExternal(secondaryUrl) ? "_blank" : undefined}
+                rel={isExternal(secondaryUrl) ? "noopener" : undefined}
+              >
+                {page.finalCtaSecondary.label}
+                <Icon name="download" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 48px 56px;
+    border-radius: 20px;
+    background: var(--color-brand-primary);
+    color: var(--color-text-on-brand);
+  }
+  .cta__copy {
+    display: grid;
+    gap: 8px;
+    max-width: 620px;
+  }
+  .cta__buttons {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  h2 {
+    font-size: 40px;
+    line-height: 50px;
+    letter-spacing: -1px;
+  }
+  p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  @media (max-width: 1023px) {
+    .cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (max-width: 719px) {
+    .cta__buttons {
+      width: 100%;
+    }
+    .cta {
+      padding: 32px 24px;
+    }
+    h2 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+    p {
+      font-size: 17px;
+      line-height: 28px;
+    }
+  }
+</style>
