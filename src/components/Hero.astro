@@ -1,0 +1,126 @@
+---
+import { appLink } from "../lib/format";
+import type { Hero } from "../lib/types";
+import HeroVisual from "./HeroVisual.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  hero: Hero | null;
+}
+const { hero } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      {
+        hero?.badge && (
+          <span class="hero__badge">
+            <span class="dot" />
+            {hero.badge}
+          </span>
+        )
+      }
+      <h1 id="hero-title">{hero?.title ?? "FleetPulse"}</h1>
+      {hero?.subtitle && <p class="hero__subtitle">{hero.subtitle}</p>}
+      <div class="hero__ctas">
+        {
+          hero?.primaryCta && (
+            <a class="btn btn--primary" href={appLink(hero.primaryCta.url)}>
+              {hero.primaryCta.label}
+            </a>
+          )
+        }
+        {
+          hero?.secondaryCta && (
+            <a class="btn" href={appLink(hero.secondaryCta.url)}>
+              {hero.secondaryCta.label}
+            </a>
+          )
+        }
+      </div>
+      {
+        hero?.ctaNote && (
+          <p class="cta-note">
+            <Icon name="check" size={18} />
+            {hero.ctaNote}
+          </p>
+        )
+      }
+    </div>
+    <HeroVisual />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--color-bg-inverse);
+    color: var(--color-text-on-inverse);
+    overflow: hidden;
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 550px) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+    min-height: 824px;
+    padding-top: 128px;
+    padding-bottom: 48px;
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+  }
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-bg-inverse-raised);
+    font: 700 15px/20px var(--font-body);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent-live);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-live) 25%, transparent);
+  }
+  h1 {
+    font-size: clamp(40px, 4.9vw, 66px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .hero__subtitle {
+    font-size: 20px;
+    line-height: 32px;
+    color: var(--color-text-on-inverse-muted);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  @media (max-width: 1199px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-top: 144px;
+      padding-bottom: 0;
+    }
+  }
+  @media (max-width: 719px) {
+    .hero__subtitle {
+      font-size: 18px;
+      line-height: 30px;
+    }
+    .hero__ctas {
+      width: 100%;
+    }
+  }
+</style>

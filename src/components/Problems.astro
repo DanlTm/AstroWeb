@@ -1,0 +1,96 @@
+---
+import type { ProblemSolution, SectionHeader as Header } from "../lib/types";
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  header?: Header | null;
+  items: ProblemSolution[];
+}
+const { header, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section" id="problems" aria-labelledby="problems-title">
+      <div class="container">
+        <SectionHeader header={header} id="problems-title" />
+        <div class="list">
+          {items.map((p) => (
+            <article class="card pair">
+              <div class="side">
+                <p class="label">
+                  <span class="icon-tile">
+                    <Icon name={p.icon} />
+                  </span>
+                  Before
+                </p>
+                <h3>{p.problem}</h3>
+                {p.problemText && <p>{p.problemText}</p>}
+              </div>
+              <div class="side side--after">
+                <p class="label">
+                  <span class="icon-tile">
+                    <Icon name="check" />
+                  </span>
+                  After, with FleetPulse
+                </p>
+                <h3>{p.solution}</h3>
+                {p.solutionText && <p>{p.solutionText}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .list {
+    display: grid;
+    gap: 24px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+  .side {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: 32px;
+    color: var(--color-text-secondary);
+  }
+  .side--after {
+    border-radius: 0 15px 15px 0;
+    background: linear-gradient(100deg, var(--color-surface-card), var(--color-after-bg));
+    color: var(--color-after-text);
+  }
+  .side--after :global(svg) {
+    color: var(--color-status-success);
+    stroke-width: 4;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+  .side:not(.side--after) .icon-tile {
+    background: var(--color-status-danger-bg);
+    color: var(--color-status-danger);
+  }
+  @media (max-width: 719px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      padding: 24px;
+    }
+    .side--after {
+      border-radius: 0 0 15px 15px;
+    }
+  }
+</style>

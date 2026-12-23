@@ -1,0 +1,49 @@
+---
+import { appLink, isExternal } from "../lib/format";
+import type { Platform, SectionHeader as Header } from "../lib/types";
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  header?: Header | null;
+  items: Platform[];
+}
+const { header, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section" id="platforms" aria-labelledby="platforms-title">
+      <div class="container">
+        <SectionHeader header={header} id="platforms-title" />
+        <div class="grid-3">
+          {items.map((p) => (
+            <article class="card card--stack">
+              <span class="icon-tile">
+                <Icon name={p.icon} />
+              </span>
+              <h3>{p.name}</h3>
+              {p.description && <p>{p.description}</p>}
+              {p.linkLabel && p.linkUrl && (
+                <a
+                  class="btn"
+                  href={appLink(p.linkUrl)}
+                  target={isExternal(p.linkUrl) ? "_blank" : undefined}
+                  rel={isExternal(p.linkUrl) ? "noopener" : undefined}
+                >
+                  {p.linkLabel}
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .btn {
+    margin-top: 12px;
+  }
+</style>

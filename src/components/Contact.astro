@@ -1,0 +1,162 @@
+---
+import { safeUrl } from "../lib/format";
+import type { FormField, SiteSetting } from "../lib/types";
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  site: SiteSetting | null;
+}
+const { site } = Astro.props;
+
+type Field = { name: string; type: "text" | "email" | "number"; field?: FormField | null; required?: boolean };
+const half: Field[] = [
+  { name: "name", type: "text", field: site?.formName, required: true },
+  { name: "company", type: "text", field: site?.formCompany },
+];
+const full: Field[] = [
+  { name: "email", type: "email", field: site?.formEmail, required: true },
+  { name: "vehicles", type: "number", field: site?.formVehicles },
+];
+// There is no contact API yet: the form opens the visitor's mail app addressed to contactEmail.
+const email = site?.contactEmail?.trim();
+const mailtoHref = email ? safeUrl(`mailto:${email}`) : undefined;
+---
+
+{
+  site?.contactTitle && (
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <SectionHeader
+          header={{ eyebrow: site.contactEyebrow, title: site.contactTitle, subtitle: site.contactText }}
+          id="contact-title"
+        >
+          {mailtoHref && (
+            <a class="contact__line" href={mailtoHref}>
+              <span class="icon-tile">
+                <Icon name="mail" />
+              </span>
+              {email}
+            </a>
+          )}
+          {site.contactLocation && (
+            <p class="contact__line">
+              <span class="icon-tile">
+                <Icon name="map-pin" />
+              </span>
+              {site.contactLocation}
+            </p>
+          )}
+        </SectionHeader>
+
+        {
+          mailtoHref && (
+            <form class="card contact__form" data-mailto={mailtoHref}>
+              <div class="row">
+                {half.map(
+                  (f) =>
+                    f.field && (
+                      <label>
+                        <span>{f.field.label}</span>
+                        <input name={f.name} type={f.type} placeholder={f.field.placeholder ?? ""} required={f.required} />
+                      </label>
+                    ),
+                )}
+              </div>
+              {full.map(
+                (f) =>
+                  f.field && (
+                    <label>
+                      <span>{f.field.label}</span>
+                      <input
+                        name={f.name}
+                        type={f.type}
+                        min={f.type === "number" ? 1 : undefined}
+                        placeholder={f.field.placeholder ?? ""}
+                        required={f.required}
+                      />
+                    </label>
+                  ),
+              )}
+              {site.formMessage && (
+                <label>
+                  <span>{site.formMessage.label}</span>
+                  <textarea name="message" rows="4" placeholder={site.formMessage.placeholder ?? ""} />
+                </label>
+              )}
+              {site.formSubmitLabel && (
+                <button class="btn btn--primary" type="submit">
+                  {site.formSubmitLabel}
+                </button>
+              )}
+            </form>
+          )
+        }
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // A mailto: in the "action" of a form is an insecure request for the browser, so we open it as a link.
+  const form = document.querySelector<HTMLFormElement>(".contact__form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const lines = [...new FormData(form)].map(([name, value]) => `${name}: ${value}`);
+    location.href = `${form.dataset.mailto}?subject=FleetPulse%20contact&body=${encodeURIComponent(lines.join("\n"))}`;
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 560px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 64px;
+  }
+  .contact__line {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contact__form {
+    display: grid;
+    gap: 20px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  label {
+    display: grid;
+    gap: 8px;
+    font: 600 16px/24px var(--font-body);
+  }
+  input,
+  textarea {
+    font: 400 17px/24px var(--font-body);
+    padding: 12px 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-button);
+    color: var(--color-text-primary);
+    background: var(--color-bg-subtle);
+    width: 100%;
+  }
+  textarea {
+    resize: vertical;
+  }
+  @media (max-width: 1023px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 719px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

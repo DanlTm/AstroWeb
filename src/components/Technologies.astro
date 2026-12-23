@@ -1,0 +1,87 @@
+---
+import type { SectionHeader as Header, TechGroup } from "../lib/types";
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  header?: Header | null;
+  items: TechGroup[];
+}
+const { header, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section" id="technologies" aria-labelledby="technologies-title">
+      <div class="container">
+        <SectionHeader header={header} id="technologies-title" />
+        <div class="tech-grid">
+          {items.map((group) => (
+            <article class="card card--stack tech-card">
+              <div class="tech-card__head">
+                <span class="icon-tile">
+                  <Icon name={group.icon} />
+                </span>
+                <div>
+                  <h3>{group.name}</h3>
+                  {group.description && <p class="tech-card__desc">{group.description}</p>}
+                </div>
+              </div>
+              {group.items.length > 0 && (
+                <ul class="tech-list">
+                  {group.items.map((tech) => (
+                    <li>{tech.text}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .tech-card {
+    gap: 20px;
+  }
+  .tech-card__head {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .tech-card__head .icon-tile {
+    margin-bottom: 0;
+  }
+  .tech-card__desc {
+    margin-top: 6px;
+  }
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tech-list li {
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-button);
+    background: var(--color-bg-subtle);
+    color: var(--color-text-primary);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  @media (max-width: 719px) {
+    .tech-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
