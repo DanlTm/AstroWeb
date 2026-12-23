@@ -1,0 +1,550 @@
+/* Plus Jakarta Sans, variable font (weights 400 to 800), served from this project.
+   License: src/assets/fonts/OFL.txt */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(../assets/fonts/plus-jakarta-sans-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(../assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  word-spacing: 0.06em;
+}
+
+h2 {
+  font-size: clamp(34px, 4.2vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 48px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 104px 0;
+}
+
+/* The background changes from one section to the next, also when a new one is added */
+.section:nth-of-type(odd) {
+  background: var(--color-bg-subtle);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+
+/* The edge of the card lights up near the pointer. The script in Layout.astro sets --x and --y.
+   It is a change of color, so it also works when the system has the animations off. */
+@media (hover: hover) {
+  .card {
+    position: relative;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 0), var(--color-line) 35%, transparent);
+    /* Keep only the 3px of the padding */
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .card:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.3s ease;
+  }
+
+  /* A form that grows is uncomfortable to fill in */
+  .card:hover:not(form) {
+    transform: scale(1.015);
+  }
+}
+
+.card--stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  color: var(--color-text-secondary);
+}
+
+.card h3 {
+  color: var(--color-text-primary);
+}
+
+.card--stack .icon-tile {
+  margin-bottom: 12px;
+}
+
+/* Under the pointer the card grows a little, the title goes up and the image fills the rest */
+.card--grow {
+  position: relative;
+  min-height: 264px;
+  overflow: hidden;
+}
+
+.card__image {
+  position: absolute;
+  inset: 72px 0 0;
+  width: 100%;
+  height: calc(100% - 72px);
+  object-fit: cover;
+  opacity: 0;
+}
+
+.card--grow,
+.card--grow > * {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card--grow:is(:hover, :focus-visible) {
+    z-index: 1;
+    transform: scale(1.03);
+  }
+
+  .card--grow:is(:hover, :focus-visible) > .card__image {
+    opacity: 1;
+  }
+
+  .card--grow:is(:hover, :focus-visible) > .icon-tile {
+    opacity: 0;
+  }
+
+  .card--grow:is(:hover, :focus-visible) > :is(h3, h4) {
+    transform: translateY(-80px);
+  }
+}
+
+/* Touch screens have no pointer, so the image is always visible */
+@media (hover: none) {
+  .card.card--grow {
+    padding-top: 0;
+  }
+
+  .card__image {
+    position: static;
+    grid-column: 1 / -1;
+    width: calc(100% + 64px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 2;
+    margin: 0 -32px 12px;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--grow,
+  .card--grow > * {
+    transition: none;
+  }
+}
+
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-button);
+  background: var(--color-brand-primary-soft);
+  color: var(--color-text-brand);
+  flex: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 28px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 700 17px/22px var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--color-text-brand);
+  background: color-mix(in srgb, var(--color-text-brand) 10%, transparent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* The street maps follow the light or dark mode */
+.map-image {
+  filter: var(--map-filter);
+}
+
+/* Liquid glass: a clear tint and a thin line of light. lib/glass.ts bends what is behind
+   and adds the .lens class. Without it the glass is solid, so the text is always easy to read. */
+@property --glass-tint {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+
+.glass {
+  position: relative;
+  background: var(--color-bg-inverse);
+  border: 0;
+  box-shadow: 0 6px 20px var(--glass-shadow);
+}
+
+/* The reflection that lib/glass.ts draws for this shape. There is no outline. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-light) 0 0 / 100% 100%;
+  pointer-events: none;
+}
+
+.lens .glass {
+  background: color-mix(in srgb, var(--color-bg-inverse) var(--glass-tint), transparent);
+}
+
+/* A solid center for texts and controls, so only the edge of the glass is clear */
+.glass:has(> .glass__center) {
+  padding: var(--glass-edge, 18px);
+  border-radius: calc(14px + var(--glass-edge, 18px));
+}
+
+.glass__center {
+  border-radius: 14px;
+  background: var(--color-surface-card);
+}
+
+.btn--primary {
+  border-color: var(--color-text-brand);
+  box-shadow: inset 0 0 0 1px var(--color-text-brand);
+}
+
+.btn--primary:hover {
+  color: var(--color-text-on-brand);
+  background: var(--color-brand-primary);
+}
+
+/* Short benefit next to a main button */
+.cta-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font: 600 16px/24px var(--font-body);
+}
+
+.cta-note svg {
+  flex: none;
+  color: var(--color-accent-live);
+}
+
+/* Only visible when the keyboard reaches it */
+.btn.skip-link {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 30;
+  width: auto;
+  background: var(--color-surface-card);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-120px);
+}
+
+main:focus {
+  outline: none;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-accent-live);
+  outline-offset: 2px;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.check-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.check-list svg {
+  color: var(--color-status-success);
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 1023px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 719px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Movement while the page scrolls. Without support, everything is just visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each section slides over the last one like a sheet of paper: it starts narrow and then opens.
+       The transparent borders give back the space that the sheets cover. */
+    main > section {
+      position: relative;
+      view-timeline: --section;
+    }
+
+    main {
+      background: var(--color-bg-inverse);
+    }
+
+    main > .hero {
+      border-bottom: 48px solid transparent;
+    }
+
+    main > section ~ section {
+      margin-top: -48px;
+      border-radius: 40px 40px 0 0;
+      animation: open linear both;
+      animation-timeline: --section;
+      animation-range: entry 0% entry 480px;
+    }
+
+    main > section ~ .section {
+      border-top: 48px solid transparent;
+      background: var(--color-bg-page);
+    }
+
+    /* A thin line of light on the edge of the sheet */
+    main > section ~ section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 48px;
+      border-top: 1px solid var(--color-border-strong);
+      border-radius: inherit;
+    }
+
+    main > section ~ .section::before {
+      top: -48px;
+    }
+
+    /* The color of a section continues behind the narrow sheet that comes next */
+    main > .section::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 -480px;
+      background: inherit;
+    }
+
+    /* The last section moves slower and fades while the new one covers it */
+    .section > .container,
+    .hero__copy {
+      animation: stay linear both;
+      animation-timeline: --section;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Titles and cards appear. Titles do not fade, so they are easy to read at any moment. */
+    .sh,
+    .card {
+      animation: rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry var(--wait, 0px) entry calc(var(--wait, 0px) + 240px);
+    }
+
+    .card {
+      animation-name: rise, fade;
+      animation-range-end: entry calc(var(--wait, 0px) + 240px), entry calc(var(--wait, 0px) + 160px);
+    }
+
+    /* The cards of one row appear one after another */
+    @media (min-width: 720px) {
+      .card:nth-child(2n) {
+        --wait: 70px;
+      }
+
+      .card:last-child {
+        --wait: 140px;
+      }
+    }
+
+    /* A growing card must be fully visible */
+    .card--grow:is(:hover, :focus-visible) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(0 7% -480px round 72px 72px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 -480px round 40px 40px 0 0);
+  }
+}
+
+@keyframes stay {
+  60% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 20vh;
+    opacity: 0.3;
+  }
+}
+
+/* "translate" and not "transform", because the cards use transform under the pointer */
+@keyframes rise {
+  from {
+    translate: 0 90px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

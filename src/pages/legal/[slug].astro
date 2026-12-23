@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { landingContent } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("legal");
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { title, description } = Astro.props.page.data;
+const { Content } = await render(Astro.props.page);
+---
+
+<Layout title={`${title} – FleetPulse`} description={description} site={landingContent.site}>
+  <article class="container legal">
+    <h1>{title}</h1>
+    <Content />
+  </article>
+</Layout>
+
+<style>
+  .legal {
+    max-width: 840px;
+    padding-top: 172px;
+    padding-bottom: 96px;
+    color: var(--color-text-secondary);
+  }
+  .legal :global(:is(h1, h2, strong)) {
+    color: var(--color-text-primary);
+  }
+  h1 {
+    margin-bottom: 32px;
+    font-size: 40px;
+    line-height: 50px;
+  }
+  /* The Markdown tags do not have the scoped class of Astro, so they need :global */
+  .legal :global(h2) {
+    margin: 40px 0 12px;
+    font-size: 26px;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import type { Faq, SectionHeader as Header } from "../lib/types";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  header?: Header | null;
+  items: Faq[];
+}
+const { header, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <SectionHeader header={header} id="faq-title" />
+        <div class="faq__list">
+          {items.map((f, i) => (
+            <details class="card" name="faq" open={i === 0}>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0 64px;
+    align-items: start;
+  }
+  .faq__list {
+    display: grid;
+    gap: 16px;
+  }
+  .card {
+    padding: 0;
+  }
+  .card[open] {
+    border-color: var(--color-brand-primary);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 20px 20px 28px;
+    border-radius: var(--radius-card);
+    list-style: none;
+    cursor: pointer;
+    font: 700 20px/28px var(--font-display);
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Plus sign that turns into a minus when the answer is open */
+  summary::after {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-button);
+    background:
+      linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat,
+      var(--color-brand-primary-soft);
+  }
+  .card[open] summary::after {
+    color: var(--color-text-on-brand);
+    background:
+      linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+      var(--color-brand-primary);
+  }
+  .card p {
+    padding: 0 84px 28px 28px;
+    color: var(--color-text-secondary);
+  }
+  @media (max-width: 1023px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
