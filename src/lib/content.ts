@@ -4,7 +4,7 @@ import phonePhoto from "../assets/plans/phone.jpg";
 import type { LandingContent } from "./types";
 
 const DOWNLOAD_URL = "https://github.com/DesarrolloSTB/fleetpulse/releases";
-const CONTACT_EMAIL = "hello@fleetpulse.app";
+const CONTACT_EMAIL = "hello@fleetpulse.systems";
 
 export const landingContent: LandingContent = {
   site: {
