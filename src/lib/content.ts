@@ -18,6 +18,7 @@ export const landingContent: LandingContent = {
       { label: "About", url: "#about" },
       { label: "Features", url: "#features" },
       { label: "Plans", url: "#plans" },
+      { label: "Team", url: "#team" },
       { label: "Contact", url: "#contact" },
     ],
     signInLabel: "Sign in",
@@ -127,6 +128,11 @@ export const landingContent: LandingContent = {
     },
     gpsOptionsTitle: "How will we track your vehicle?",
     faqHeader: { eyebrow: "FAQ", title: "Frequently asked questions" },
+    teamHeader: {
+      eyebrow: "Team",
+      title: "Built by three students",
+      subtitle: "The development team behind this landing page.",
+    },
     finalCtaTitle: "Ready to see your fleet live?",
     finalCtaText: "Install the app on a driver phone and see the truck on the map in minutes.",
     finalCtaPrimary: { label: "Download the Android app", url: DOWNLOAD_URL },
@@ -415,6 +421,23 @@ export const landingContent: LandingContent = {
     {
       question: "Can I change my plan later?",
       answer: "Yes. You can change the plan from the app at any time.",
+    },
+  ],
+  team: [
+    {
+      name: "Luis Daniel Tumbaco Pullopaxi",
+      responsibility: "Project base and visual design.",
+      initials: "LT",
+    },
+    {
+      name: "Esteban Narváez",
+      responsibility: "Price calculator, SEO, accessibility and deployment.",
+      initials: "EN",
+    },
+    {
+      name: "Bruno Sampedro",
+      responsibility: "Content sections, documentation and final review.",
+      initials: "BS",
     },
   ],
 };

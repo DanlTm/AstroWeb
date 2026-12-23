@@ -50,6 +50,7 @@ export type LandingPage = {
   pricingHeader?: SectionHeader | null;
   gpsOptionsTitle?: string | null;
   faqHeader?: SectionHeader | null;
+  teamHeader?: SectionHeader | null;
   finalCtaTitle?: string | null;
   finalCtaText?: string | null;
   finalCtaPrimary?: Link | null;
@@ -105,6 +106,11 @@ export type GpsOption = Ordered & {
   personalOnly?: boolean | null;
 };
 export type Faq = Ordered & { question: string; answer: string };
+export type TeamMember = Ordered & {
+  name: string;
+  responsibility: string;
+  initials: string;
+};
 
 /** Everything the home page needs. */
 export type LandingContent = {
@@ -122,4 +128,5 @@ export type LandingContent = {
   plans: Plan[];
   gpsOptions: GpsOption[];
   faqs: Faq[];
+  team: TeamMember[];
 };

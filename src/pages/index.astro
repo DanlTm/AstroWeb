@@ -10,6 +10,7 @@ import Hero from "../components/Hero.astro";
 import Platforms from "../components/Platforms.astro";
 import Pricing from "../components/Pricing.astro";
 import Problems from "../components/Problems.astro";
+import Team from "../components/Team.astro";
 import Technologies from "../components/Technologies.astro";
 import Value from "../components/Value.astro";
 import Layout from "../layouts/Layout.astro";
@@ -36,6 +37,7 @@ const title = c.page?.seo?.metaTitle || c.site?.siteName || "FleetPulse";
     gpsOptions={c.gpsOptions}
   />
   <Faq header={c.page?.faqHeader} items={c.faqs} />
+  <Team header={c.page?.teamHeader} items={c.team} />
   <Contact site={c.site} />
   <Cta page={c.page} />
 </Layout>
