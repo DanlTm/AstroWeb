@@ -8,7 +8,7 @@ interface Props {
 }
 const { site } = Astro.props;
 
-type Field = { name: string; type: string; field?: FormField | null; required?: boolean };
+type Field = { name: string; type: "text" | "email" | "number"; field?: FormField | null; required?: boolean };
 const half: Field[] = [
   { name: "name", type: "text", field: site?.formName, required: true },
   { name: "company", type: "text", field: site?.formCompany },
