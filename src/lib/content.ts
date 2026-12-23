@@ -6,7 +6,7 @@ import smartAlerts from "../assets/features/smart-alerts.png";
 import gpsPhoto from "../assets/plans/gps.jpg";
 import phonePhoto from "../assets/plans/phone.jpg";
 // All the texts of the landing. In FleetPulse, loadLandingContent() returns this same shape from the CMS.
-import type { LandingContent, LegalPage } from "./types";
+import type { LandingContent } from "./types";
 
 const DOWNLOAD_URL = "https://github.com/DesarrolloSTB/fleetpulse/releases";
 
@@ -74,7 +74,7 @@ export const landingContent: LandingContent = {
   page: {
     seo: {
       metaTitle: "FleetPulse – Live GPS fleet tracking",
-      metaDescription: "See every truck on one live map, get alerts and share the location with your customers. Plans from $8 per vehicle per month.",
+      metaDescription: "See every truck on one live map, get alerts and share the location with your customers. Plans from $4 per vehicle per month.",
     },
     problemsHeader: {
       eyebrow: "The problem today",
@@ -193,7 +193,7 @@ export const landingContent: LandingContent = {
     {
       icon: "monitor",
       name: "Desktop",
-      description: "App for Windows, macOS and Linux.",
+      description: "App for Windows.",
       linkLabel: "Download",
       linkUrl: DOWNLOAD_URL,
     },
@@ -286,36 +286,3 @@ export const landingContent: LandingContent = {
     },
   ],
 };
-
-export const legalPages: LegalPage[] = [
-  {
-    title: "Privacy policy",
-    slug: "privacy-policy",
-    content: [
-      {
-        type: "paragraph",
-        children: [
-          {
-            type: "text",
-            text: "Draft. FleetPulse stores the location of your vehicles, your account data and your payments only to give you the service. The final text must be reviewed by the Product Owner before going live.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    title: "Terms of use",
-    slug: "terms-of-use",
-    content: [
-      {
-        type: "paragraph",
-        children: [
-          {
-            type: "text",
-            text: "Draft. By using FleetPulse you agree to pay your plan every month and to use the tracking only on vehicles you own or manage. The final text must be reviewed by the Product Owner before going live.",
-          },
-        ],
-      },
-    ],
-  },
-];

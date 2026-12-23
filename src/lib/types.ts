@@ -5,7 +5,6 @@ export type TextItem = { text: string };
 export type SectionHeader = { eyebrow?: string | null; title?: string | null; subtitle?: string | null };
 export type LinkGroup = { title: string; links: Link[] };
 export type FormField = { label: string; placeholder?: string | null };
-export type Block = { type: "paragraph"; children: { type: "text"; text: string }[] };
 
 export type SiteSetting = {
   siteName: string;
@@ -96,7 +95,6 @@ export type GpsOption = Ordered & {
   personalOnly?: boolean | null;
 };
 export type Faq = Ordered & { question: string; answer: string };
-export type LegalPage = { title: string; slug: string; content: Block[] };
 
 /** Everything the home page needs. */
 export type LandingContent = {
