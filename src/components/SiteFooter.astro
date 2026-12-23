@@ -33,10 +33,7 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
       }
     </div>
 
-    <div class="bottom">
-      <span>{site?.copyright}</span>
-      <span>{site?.footerNote}</span>
-    </div>
+    <p class="bottom">{site?.copyright}</p>
   </div>
 </footer>
 
@@ -81,9 +78,6 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
     color: var(--color-text-on-inverse);
   }
   .bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
     padding-top: 40px;
     font-size: 16px;
     color: var(--color-text-on-inverse-muted);
@@ -100,9 +94,6 @@ const href = (url: string) => (url.startsWith("#") ? `/${url}` : appLink(url));
   @media (max-width: 719px) {
     .columns {
       grid-template-columns: 1fr 1fr;
-    }
-    .bottom {
-      flex-direction: column;
     }
   }
 </style>
